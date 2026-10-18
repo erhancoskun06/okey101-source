@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="tr" class="h-full">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="app-base" content="/okey101" />
+  <title>Okey101 • İstatistikler</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./assets/app.css" />
+  <script>(function(){const m=document.querySelector('meta[name="app-base"]');window.APP_BASE=(m&&m.content)?m.content:"";})();</script>
+</head>
+<body class="h-full bg-slate-950 text-slate-100">
+  <div class="min-h-full">
+    <header class="sticky top-0 z-20 backdrop-blur bg-slate-950/60 border-b border-white/10">
+      <div class="max-w-6xl mx-auto px-5 py-5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="h-10 w-10 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center">📊</div>
+          <div>
+            <div class="text-lg sm:text-xl font-bold tracking-tight">İstatistikler</div>
+            <div class="text-xs text-slate-300 mt-0.5 tracking-wide">TAKIM VE BİREYSEL OYUN ÖZETLERİ</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="./dashboard.html" class="px-4 py-2 rounded-2xl bg-white/5 active:bg-white/10 border border-white/10 text-sm">Dashboard</a>
+          <a href="./admin.html" class="px-4 py-2 rounded-2xl bg-white/5 active:bg-white/10 border border-white/10 text-sm">Admin</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-5 py-6 pb-24 space-y-5">
+      <!-- Filter -->
+      <section class="glass rounded-[2.25rem] p-5">
+        <div class="flex items-center justify-between gap-4">
+          <div>
+            <div class="text-lg font-semibold">Filtrele</div>
+            <div class="text-sm text-slate-300 mt-1">Tamamlanan oyunlar üzerinden hesaplanır.</div>
+          </div>
+          <select id="range" class="px-4 py-3 rounded-2xl bg-white text-slate-900 border border-white/10 min-w-[180px]">
+            <option value="month">Bu Ay</option>
+            <option value="year">Bu Yıl</option>
+            <option value="all" selected>Tüm Zamanlar</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- KPIs -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="glass rounded-[2.25rem] p-5">
+          <div class="text-xs text-slate-400 tracking-[0.16em]">TOPLAM OYUN</div>
+          <div class="mt-2 flex items-end gap-3">
+            <div id="k_total" class="text-4xl font-bold leading-none">—</div>
+            <div id="k_total_sub" class="text-sm text-emerald-300">—</div>
+          </div>
+          <div class="mt-4 h-1.5 rounded-full bg-white/5 overflow-hidden border border-white/10">
+            <div id="k_total_bar" class="h-full rounded-full bg-sky-500/70" style="width:60%"></div>
+          </div>
+        </div>
+
+        <div class="glass rounded-[2.25rem] p-5">
+          <div class="text-xs text-slate-400 tracking-[0.16em]">TAKIMLI OYUN</div>
+          <div class="mt-2 flex items-end gap-3">
+            <div id="k_team" class="text-4xl font-bold leading-none">—</div>
+            <div id="k_team_sub" class="text-sm text-slate-300">Aktif</div>
+          </div>
+          <div class="mt-4 h-1.5 rounded-full bg-white/5 overflow-hidden border border-white/10">
+            <div id="k_team_bar" class="h-full rounded-full bg-sky-500/70" style="width:60%"></div>
+          </div>
+        </div>
+
+        <div class="glass rounded-[2.25rem] p-5">
+          <div class="text-xs text-slate-400 tracking-[0.16em]">BİREYSEL OYUN</div>
+          <div class="mt-2 flex items-end gap-3">
+            <div id="k_solo" class="text-4xl font-bold leading-none">—</div>
+            <div id="k_solo_sub" class="text-sm text-slate-300">Solo</div>
+          </div>
+          <div class="mt-4 h-1.5 rounded-full bg-white/5 overflow-hidden border border-white/10">
+            <div id="k_solo_bar" class="h-full rounded-full bg-sky-500/70" style="width:40%"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Matchup -->
+      <section class="glass rounded-[2.25rem] p-6">
+        <div class="flex items-center justify-between gap-4">
+          <div>
+            <div class="text-lg font-semibold">Takım Eşleşmeleri</div>
+            <div class="text-sm text-slate-300 mt-1">A vs B eşleşmelerinde kazanma sayıları.</div>
+          </div>
+          <span class="inline-flex items-center rounded-2xl px-3 py-1 text-xs bg-white/5 border border-white/10 text-slate-200">CANLI VERİ</span>
+        </div>
+
+        <div id="matchupBox" class="mt-5">
+          <!-- Filled by stats.js -->
+        </div>
+      </section>
+
+      <!-- Player details -->
+      <section class="mt-2">
+        <div class="flex items-center justify-between gap-4">
+          <div>
+            <div class="text-2xl font-bold">Oyuncu Detayları</div>
+            <div class="text-sm text-slate-300 mt-1">Bireysel performans metrikleri ve averajlar.</div>
+          </div>
+          <details class="group">
+            <summary class="list-none cursor-pointer rounded-2xl px-4 py-2 bg-white/5 border border-white/10 text-sm flex items-center gap-2">
+              <span>Alan Açıklamaları</span>
+              <span class="opacity-70 group-open:rotate-180 transition">▾</span>
+            </summary>
+            <div class="mt-3 glass rounded-2xl p-4 text-sm text-slate-300 space-y-2">
+              <div><span class="font-semibold text-slate-100">Toplam Net</span>: Tüm ellerdeki net puan toplamı (baraj/bitirme -100 cezaları düşülmüş).</div>
+              <div><span class="font-semibold text-slate-100">Ort. El (Net)</span>: Net toplam / el sayısı.</div>
+              <div><span class="font-semibold text-slate-100">Baraj</span>: Toplam baraj adedi (her biri -100).</div>
+              <div><span class="font-semibold text-slate-100">Bitirme</span>: Solo modda “bitti” adedi (her biri -100).</div>
+              <div><span class="font-semibold text-slate-100">Takım B.</span>: Takım modunda takım bitişi sayısı (-100 takım cezası).</div>
+            </div>
+          </details>
+        </div>
+
+        <div id="playerDetails" class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        <div id="playerDetailsMsg" class="text-sm text-slate-400 mt-4"></div>
+      </section>
+
+      <div id="msg" class="text-sm text-rose-200"></div>
+
+      <footer class="mt-10 pt-6 border-t border-white/10 text-xs text-slate-500 flex items-center justify-between">
+        <div>© 2024 Minimalist Pro Stats Tracker. Tüm Hakları Saklıdır.</div>
+        <div class="flex items-center gap-4">
+          <a class="hover:text-slate-300" href="#">KULLANIM KOŞULLARI</a>
+          <a class="hover:text-slate-300" href="#">DESTEK</a>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="./assets/app.js"></script>
+  <script src="./stats.js?v=20260222_1"></script>
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="tr" class="h-full">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="app-base" content="/okey101" />
+  <title>Okey101 • Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./assets/app.css" />
+  <script>(function(){const m=document.querySelector('meta[name="app-base"]');window.APP_BASE=(m&&m.content)?m.content:"";})();</script>
+</head>
+<body class="h-full bg-slate-950 text-slate-100">
+  <header class="sticky top-0 z-20 backdrop-blur bg-slate-950/60 border-b border-white/10">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between gap-3">
+      <div>
+        <div class="text-lg sm:text-xl font-bold tracking-tight">Admin Panel</div>
+        <div class="text-sm text-slate-300 mt-1">Takımlar • Kurallar • Oyun/El silme</div>
+      </div>
+      <div class="flex gap-2">
+        <a href="./dashboard.html" class="px-4 py-2 rounded-2xl bg-white/5 active:bg-white/10 border border-white/10 text-sm">Dashboard</a>
+        <button id="logoutBtn" class="px-4 py-2 rounded-2xl bg-rose-600/80 active:bg-rose-600 text-sm font-semibold">Çıkış</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-6 pb-24 space-y-4">
+    <div id="authMsg" class="text-sm text-rose-200"></div>
+
+    <section class="rounded-3xl p-4 border border-white/10 bg-white/5">
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <div class="font-semibold">Sekmeler</div>
+          <div class="text-sm text-slate-300 mt-1">Dokunmatik uyumlu yönetim.</div>
+        </div>
+        <div class="flex gap-2">
+          <button data-tab="teams" class="tabBtn px-4 py-2 rounded-2xl bg-emerald-600 font-semibold">Takımlar</button>
+          <button data-tab="rules" class="tabBtn px-4 py-2 rounded-2xl bg-white/5 border border-white/10">Kurallar</button>
+          <button data-tab="games" class="tabBtn px-4 py-2 rounded-2xl bg-white/5 border border-white/10">Oyunlar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAMS -->
+    <section id="tab_teams" class="tabPanel rounded-3xl p-4 border border-white/10 bg-white/5">
+      <div class="font-semibold">Takım Kaydet</div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-3">
+        <input id="t_name" class="px-3 py-3 rounded-2xl bg-white/5 border border-white/10" placeholder="Takım adı" />
+        <input id="t_p1" class="px-3 py-3 rounded-2xl bg-white/5 border border-white/10" placeholder="Oyuncu 1" />
+        <input id="t_p2" class="px-3 py-3 rounded-2xl bg-white/5 border border-white/10" placeholder="Oyuncu 2" />
+      </div>
+      <div class="mt-3 flex gap-2">
+        <button id="t_add" class="px-4 py-3 rounded-2xl bg-sky-600 active:bg-sky-500 font-semibold">Kaydet</button>
+        <div id="teamMsg" class="text-sm text-slate-300 self-center"></div>
+      </div>
+
+      <div class="mt-5 font-semibold">Kayıtlı Takımlar</div>
+      <div id="teamsList" class="mt-3 space-y-2"></div>
+    </section>
+
+    <!-- RULES -->
+    <section id="tab_rules" class="tabPanel hidden rounded-3xl p-4 border border-white/10 bg-white/5">
+      <div class="font-semibold">Oyun Kuralları</div>
+      <div class="text-sm text-slate-300 mt-1">Kullanıcılar <a class="underline" href="./rules.html">Kurallar</a> sayfasından okur.</div>
+      <div class="grid grid-cols-1 sm:grid-cols-6 gap-2 mt-3">
+        <input id="r_sort" type="number" inputmode="numeric" class="sm:col-span-1 px-3 py-3 rounded-2xl bg-white/5 border border-white/10" placeholder="Sıra" value="0" />
+        <input id="r_text" class="sm:col-span-5 px-3 py-3 rounded-2xl bg-white/5 border border-white/10" placeholder="Kural metni" />
+      </div>
+      <div class="mt-3 flex gap-2">
+        <button id="r_add" class="px-4 py-3 rounded-2xl bg-sky-600 active:bg-sky-500 font-semibold">Ekle</button>
+        <div id="ruleMsg" class="text-sm text-slate-300 self-center"></div>
+      </div>
+      <div id="rulesList" class="mt-4 space-y-2"></div>
+    </section>
+
+    <!-- GAMES -->
+    <section id="tab_games" class="tabPanel hidden rounded-3xl p-4 border border-white/10 bg-white/5">
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <div class="font-semibold">Oyun Yönetimi</div>
+          <div class="text-sm text-slate-300 mt-1">Oyun silme ve el silme.</div>
+        </div>
+        <button id="g_reload" class="px-4 py-2 rounded-2xl bg-white/5 active:bg-white/10 border border-white/10 text-sm">Yenile</button>
+      </div>
+
+      <div class="mt-4 grid grid-cols-1 lg:grid-cols-2 gap-3">
+        <div class="rounded-3xl p-4 border border-white/10 bg-black/20">
+          <div class="font-semibold">Oyunlar</div>
+          <div id="gamesList" class="mt-3 space-y-2"></div>
+        </div>
+        <div class="rounded-3xl p-4 border border-white/10 bg-black/20">
+          <div class="font-semibold">Oyun Detayı</div>
+          <div id="gameDetail" class="mt-3 text-sm text-slate-300">Soldan bir oyun seç.</div>
+        </div>
+      </div>
+      <div id="gameMsg" class="text-sm text-slate-300 mt-3"></div>
+    </section>
+  </main>
+
+  <script src="./assets/app.js"></script>
+  <script>
+  const $=(id)=>document.getElementById(id);
+  const esc=(s)=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#039;");
+  const errText=(res)=>{
+    const e = res?.data?.error || 'unknown';
+    const m = res?.data?.message || res?.data?.raw || '';
+    return m ? `Hata: ${e} • ${m}` : `Hata: ${e}`;
+  };
+
+  let gamesCache=[]; let currentGameId=0;
+
+  function setTab(tab){
+    document.querySelectorAll('.tabBtn').forEach(b=>{
+      const on = b.getAttribute('data-tab')===tab;
+      b.className = on ? 'tabBtn px-4 py-2 rounded-2xl bg-emerald-600 font-semibold' : 'tabBtn px-4 py-2 rounded-2xl bg-white/5 border border-white/10';
+    });
+    ['teams','rules','games'].forEach(t=>{
+      document.getElementById('tab_'+t).classList.toggle('hidden', t!==tab);
+    });
+    location.hash = tab;
+  }
+
+  async function loadTeams(){
+    const res=await api('teams/list',{method:'GET'});
+    if(!res.ok){ $('teamsList').innerHTML='<div class="text-rose-200">Hata: '+((res.data.error||'unknown') + (res.data.message?(' • '+res.data.message):''))+'</div>'; return; }
+    const teams=res.data.teams||[];
+    $('teamsList').innerHTML = teams.length ? teams.map(t=>`
+      <div class="rounded-3xl p-3 border border-white/10 bg-white/5 flex items-center justify-between gap-3">
+        <div>
+          <div class="font-semibold">${esc(t.name)}</div>
+          <div class="text-xs text-slate-400 mt-1">${esc(t.p1)} / ${esc(t.p2)}</div>
+        </div>
+        <div class="text-xs text-slate-500">${esc(t.created_at||'')}</div>
+      </div>`).join('') : '<div class="text-slate-400">Takım yok.</div>';
+  }
+
+  async function loadRules(){
+    const res=await api('rules/list',{method:'GET'});
+    if(!res.ok){ $('rulesList').innerHTML='<div class="text-rose-200">Hata: '+((res.data.error||'unknown') + (res.data.message?(' • '+res.data.message):''))+'</div>'; return; }
+    const rules=res.data.rules||[];
+    $('rulesList').innerHTML = rules.length ? rules.map(r=>`
+      <div class="rounded-3xl p-3 border border-white/10 bg-white/5">
+        <div class="flex items-start justify-between gap-3">
+          <div class="text-sm"><span class="text-slate-400">#${r.sort_order}</span> ${esc(r.text)}</div>
+          <div class="flex gap-2">
+            <button data-re="${r.id}" class="px-3 py-2 rounded-2xl bg-white/5 active:bg-white/10 border border-white/10 text-xs">Düzenle</button>
+            <button data-rd="${r.id}" class="px-3 py-2 rounded-2xl bg-rose-600/70 active:bg-rose-600 text-xs font-semibold">Sil</button>
+          </div>
+        </div>
+        <div id="rebox_${r.id}" class="hidden mt-3"></div>
+      </div>`).join('') : '<div class="text-slate-400">Kural yok.</div>';
+
+    document.querySelectorAll('[data-rd]').forEach(btn=>{
+      btn.addEventListener('click', async ()=>{
+        if(!confirm('Bu kural silinsin mi?')) return;
+        const id=Number(btn.getAttribute('data-rd'));
+        const rr=await api('admin/rules/delete',{body:{id}});
+        $('ruleMsg').textContent = rr.ok ? '✅ Silindi' : errText(rr);
+        await loadRules();
+      });
+    });
+
+    document.querySelectorAll('[data-re]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const id=Number(btn.getAttribute('data-re'));
+        const box=$('rebox_'+id);
+        box.classList.toggle('hidden');
+        if(box.innerHTML) return;
+        const item = rules.find(x=>Number(x.id)===id);
+        box.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-6 gap-2">
+            <input id="re_sort_${id}" type="number" inputmode="numeric" class="sm:col-span-1 px-3 py-3 rounded-2xl bg-white/5 border border-white/10" value="${item.sort_order}">
+            <input id="re_text_${id}" class="sm:col-span-5 px-3 py-3 rounded-2xl bg-white/5 border border-white/10" value="${esc(item.text)}">
+          </div>
+          <div class="mt-2 flex gap-2">
+            <button id="re_save_${id}" class="px-4 py-2 rounded-2xl bg-sky-600 active:bg-sky-500 font-semibold text-sm">Kaydet</button>
+            <button id="re_close_${id}" class="px-4 py-2 rounded-2xl bg-white/5 active:bg-white/10 border border-white/10 text-sm">Kapat</button>
+            <div id="re_msg_${id}" class="text-sm text-slate-300 self-center"></div>
+          </div>`;
+        $('re_close_'+id).addEventListener('click', ()=>box.classList.add('hidden'));
+        $('re_save_'+id).addEventListener('click', async ()=>{
+          const sort_order=Number($('re_sort_'+id).value||0);
+          const text=$('re_text_'+id).value.trim();
+          const rr=await api('admin/rules/update',{body:{id,sort_order,text}});
+          $('re_msg_'+id).textContent = rr.ok ? '✅ Kaydedildi' : errText(rr);
+          await loadRules();
+        });
+      });
+    });
+  }
+
+  function gameTitle(g){
+    return g.mode==='team' ? `${g.teamA_name} vs ${g.teamB_name}` : `Bireysel (${g.players_count} kişi)`;
+  }
+
+  async function loadGames(){
+    $('gameMsg').textContent='';
+    const res=await api('games/list',{method:'GET'});
+    if(!res.ok){ $('gamesList').innerHTML='<div class="text-rose-200">Hata: '+((res.data.error||'unknown') + (res.data.message?(' • '+res.data.message):''))+'</div>'; return; }
+    gamesCache = res.data.games || [];
+    $('gamesList').innerHTML = gamesCache.length ? gamesCache.slice(0,200).map(g=>`
+      <div class="rounded-3xl p-3 border border-white/10 bg-white/5">
+        <div class="flex items-start justify-between gap-3">
+          <button data-gopen="${g.id}" class="text-left">
+            <div class="font-semibold">${esc(gameTitle(g))}</div>
+            <div class="text-xs text-slate-400 mt-1">${esc(g.created_at)} • ${esc(g.status)}</div>
+          </button>
+          <div class="flex gap-2">
+            <a class="px-3 py-2 rounded-2xl bg-white/5 active:bg-white/10 border border-white/10 text-xs" href="./game.html?id=${g.id}">Aç</a>
+            <button data-gdel="${g.id}" class="px-3 py-2 rounded-2xl bg-rose-600/70 active:bg-rose-600 text-xs font-semibold">Sil</button>
+          </div>
+        </div>
+      </div>`).join('') : '<div class="text-slate-400">Oyun yok.</div>';
+
+    document.querySelectorAll('[data-gdel]').forEach(btn=>{
+      btn.addEventListener('click', async ()=>{
+        const id=Number(btn.getAttribute('data-gdel'));
+        if(!confirm('Bu oyun ve tüm eller silinsin mi?')) return;
+        const rr=await api('admin/games/delete',{body:{id}});
+        $('gameMsg').textContent = rr.ok ? '✅ Oyun silindi' : errText(rr);
+        if(currentGameId===id){ currentGameId=0; $('gameDetail').innerHTML='Soldan bir oyun seç.'; }
+        await loadGames();
+      });
+    });
+
+    document.querySelectorAll('[data-gopen]').forEach(btn=>{
+      btn.addEventListener('click', async ()=>{
+        const id=Number(btn.getAttribute('data-gopen'));
+        currentGameId=id;
+        await loadGameDetail(id);
+      });
+    });
+  }
+
+  async function loadGameDetail(id){
+    $('gameDetail').innerHTML = 'Yükleniyor...';
+    const res=await api('games/get&id='+id,{method:'GET'});
+    if(!res.ok){ $('gameDetail').innerHTML='<div class="text-rose-200">Hata: '+((res.data.error||'unknown') + (res.data.message?(' • '+res.data.message):''))+'</div>'; return; }
+    const g=res.data.game; const hands=res.data.hands||[];
+    const head = `
+      <div class="rounded-3xl p-3 border border-white/10 bg-white/5">
+        <div class="font-semibold">${esc(gameTitle(g))}</div>
+        <div class="text-xs text-slate-400 mt-1">${esc(g.created_at)} • ${esc(g.status)}</div>
+      </div>`;
+    const list = hands.length ? hands.map(h=>`
+      <div class="rounded-3xl p-3 border border-white/10 bg-white/5">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <div class="font-semibold">El ${h.hand_no}</div>
+            ${g.mode==='team'
+              ? `<div class="text-xs text-slate-400 mt-1">A: ${h.teamA_points} • B: ${h.teamB_points}</div>`
+              : `<div class="text-xs text-slate-400 mt-1">Puanlar: ${h.p1_points}, ${h.p2_points}, ${h.p3_points}${g.players_count==4?(', '+h.p4_points):''}</div>`
+            }
+          </div>
+          <button data-hdel="${h.id}" class="px-3 py-2 rounded-2xl bg-rose-600/70 active:bg-rose-600 text-xs font-semibold">El Sil</button>
+        </div>
+      </div>`).join('') : '<div class="text-slate-400 mt-3">El yok.</div>';
+
+    $('gameDetail').innerHTML = head + `<div class="mt-3 space-y-2">${list}</div>`;
+
+    document.querySelectorAll('[data-hdel]').forEach(btn=>{
+      btn.addEventListener('click', async ()=>{
+        const hid=Number(btn.getAttribute('data-hdel'));
+        if(!confirm('Bu el silinsin mi?')) return;
+        const rr=await api('admin/hands/delete',{body:{id:hid, game_id:id}});
+        $('gameMsg').textContent = rr.ok ? '✅ El silindi' : errText(rr);
+        await loadGameDetail(id);
+        await loadGames();
+      });
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', async ()=>{
+    $('logoutBtn').addEventListener('click', logoutAdmin);
+
+    // auth
+    const ok = await requireAdminLogin({redirect:true});
+    if(!ok) return;
+
+    // tabs
+    document.querySelectorAll('.tabBtn').forEach(b=>{
+      b.addEventListener('click', ()=>setTab(b.getAttribute('data-tab')));
+    });
+    setTab((location.hash||'#teams').replace('#',''));
+
+    // actions
+    $('t_add').addEventListener('click', async ()=>{
+      $('teamMsg').textContent='';
+      const name=$('t_name').value.trim(), p1=$('t_p1').value.trim(), p2=$('t_p2').value.trim();
+      const res=await api('teams/create',{body:{name,p1,p2}});
+      $('teamMsg').textContent = res.ok ? '✅ Kaydedildi' : ('Hata: '+((res.data.error||'unknown') + (res.data.message?(' • '+res.data.message):'')));
+      if(res.ok){ $('t_name').value=''; $('t_p1').value=''; $('t_p2').value=''; }
+      await loadTeams();
+    });
+
+    $('r_add').addEventListener('click', async ()=>{
+      $('ruleMsg').textContent='';
+      const sort_order=Number($('r_sort').value||0);
+      const text=$('r_text').value.trim();
+      const res=await api('admin/rules/create',{body:{sort_order,text}});
+      $('ruleMsg').textContent = res.ok ? '✅ Eklendi' : ('Hata: '+((res.data.error||'unknown') + (res.data.message?(' • '+res.data.message):'')));
+      if(res.ok) $('r_text').value='';
+      await loadRules();
+    });
+
+    $('g_reload').addEventListener('click', loadGames);
+
+    await loadTeams();
+    await loadRules();
+    await loadGames();
+  });
+  </script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="tr" class="h-full">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="app-base" content="/okey101" />
+  <title>Okey101 • Oyun</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./assets/app.css" />
+  <script src="./assets/app.js"></script>
+  <style>
+    input[type=number]::-webkit-outer-spin-button,
+    input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type=number] { -moz-appearance: textfield; }
+    @keyframes glowPulse { 0%,100%{transform:translateY(0);box-shadow:0 0 0 rgba(16,185,129,.0);}50%{transform:translateY(-1px);box-shadow:0 0 25px rgba(16,185,129,.18);} }
+    .dealerPulse { animation: glowPulse 2.2s ease-in-out infinite; }
+  </style>
+  <script>(function(){const m=document.querySelector('meta[name="app-base"]');window.APP_BASE=(m&&m.content)?m.content:"";})();</script>
+</head>
+
+<body class="h-full text-slate-100">
+  <div class="min-h-full">
+    <header class="sticky top-0 z-30 backdrop-blur bg-black/20 border-b border-white/10">
+      <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <a href="./dashboard.html" class="h-10 w-10 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 flex items-center justify-center" aria-label="Ana Sayfa">
+            <svg viewBox="0 0 24 24" class="h-5 w-5 text-slate-200" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 12l9-9 9 9"/><path d="M9 21V9h6v12"/>
+            </svg>
+          </a>
+          <div>
+            <div id="title" class="text-xl font-bold tracking-tight">Oyun</div>
+            <div id="subtitle" class="text-sm text-slate-400">Yükleniyor…</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="btnReload" class="rounded-2xl px-4 py-2 bg-white/5 border border-white/10 hover:bg-white/10 text-sm">Yenile</button>
+          <a href="./rules.html" class="hidden sm:inline-flex rounded-2xl px-4 py-2 bg-white/5 border border-white/10 hover:bg-white/10 text-sm">Oyun Kuralları</a>
+        </div>
+      </div>
+    </header>
+
+    
+<main class="max-w-7xl mx-auto px-4 py-6 pb-24">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <!-- LEFT SIDEBAR -->
+    <aside class="lg:col-span-4 space-y-5">
+      <!-- Totals -->
+      <div id="teamTotals" class="space-y-5"></div>
+      <div id="soloTotals" class="space-y-5 hidden"></div>
+
+      <!-- Match summary -->
+      <section class="glass rounded-[2.25rem] p-6">
+        <div class="flex items-center gap-2 text-xs tracking-wider text-slate-400 font-semibold uppercase">
+          <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-6"/>
+          </svg>
+          <span>Maç Özeti</span>
+        </div>
+
+        <div class="mt-5 space-y-3">
+          <div class="flex items-center justify-between rounded-2xl px-4 py-3 bg-white/5 border border-white/10">
+            <div class="text-sm text-slate-300">Puan Farkı</div>
+            <span id="diffBadge" class="inline-flex items-center rounded-2xl px-3 py-1 bg-blue-500/15 border border-blue-500/25 text-blue-200 text-xs font-semibold">—</span>
+          </div>
+
+          <div class="flex items-center justify-between rounded-2xl px-4 py-3 bg-white/5 border border-white/10">
+            <div class="text-sm text-slate-300">Sıradaki Dağıtıcı</div>
+            <div id="dealerName" class="text-sm font-semibold text-slate-100">—</div>
+          </div>
+
+          <div class="flex items-center justify-between rounded-2xl px-4 py-3 bg-white/5 border border-white/10">
+            <div class="text-sm text-slate-300">Oynanan El</div>
+            <div id="handsProgress" class="text-sm font-semibold text-slate-100">—</div>
+          </div>
+        </div>
+
+        <!-- hidden legacy fields -->
+        <div id="dealerMeta" class="hidden"></div>
+        <div id="leaderBadge" class="hidden"></div>
+        <div id="status" class="hidden"></div>
+      </section>
+
+      <!-- Hint -->
+      <section class="glass rounded-[2.25rem] p-6 border border-blue-500/20 bg-blue-500/5">
+        <div class="text-sm font-semibold text-slate-100">Hızlı ipucu:</div>
+        <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+          Baraj alan oyuncular için sağdaki formda bulunan switch butonlarını kullanabilirsiniz.
+          “Bitti” durumunda otomatik düşüş hesaplanır.
+        </p>
+      </section>
+    </aside>
+
+    <!-- MAIN FORM -->
+    <section class="lg:col-span-8 glass rounded-[2.5rem] p-6">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <div class="text-2xl font-bold tracking-tight">Elin Puanlarını Girin</div>
+          <div id="handNoLabel" class="mt-1 text-sm text-slate-400">El No: —</div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="btnCancel" type="button" class="rounded-2xl px-4 py-2 bg-white/5 border border-white/10 hover:bg-white/10 text-sm font-semibold">İPTAL</button>
+          <button id="btnAdd" type="button" class="rounded-2xl px-5 py-2 bg-blue-500/25 border border-blue-500/30 hover:bg-blue-500/30 text-sm font-semibold">ELİ KAYDET</button>
+        </div>
+      </div>
+
+      <form id="handForm" class="mt-6"></form>
+
+      <div id="msg" class="mt-4 text-sm text-rose-300"></div>
+
+      <div class="mt-6 text-[11px] tracking-[0.18em] text-slate-600 text-center select-none">
+        MODERN SCORE SYSTEM v2.4.0 • GLASS UI
+      </div>
+    </section>
+  </div>
+
+  <!-- Hands list -->
+  <section class="mt-6 glass rounded-3xl p-5">
+    <div class="flex items-center justify-between">
+      <div>
+        <div class="text-lg font-bold">Girilen Eller</div>
+        <div class="text-sm text-slate-400">Düzenlemek için kalem ikonunu kullan</div>
+      </div>
+      <a href="./stats.html" class="text-sm text-blue-200 hover:text-blue-100">Tümünü Gör</a>
+    </div>
+    <div id="hands" class="mt-4 space-y-3"></div>
+  </section>
+
+  <!-- Rules collapsible -->
+  <section class="mt-6 glass rounded-3xl p-5">
+    <div class="flex items-center justify-between">
+      <div>
+        <div class="text-lg font-bold">Oyun Kuralları</div>
+        <div class="text-sm text-slate-400">Admin panelinden özelleştirilebilir</div>
+      </div>
+      <button id="rulesToggle" class="rounded-2xl px-4 py-2 bg-white/5 border border-white/10 hover:bg-white/10 text-sm font-semibold">Göster/Gizle</button>
+    </div>
+    <div id="rulesBox" class="mt-4 hidden"></div>
+  </section>
+</main>
+
+  </div>
+
+  <script src="./game.js"></script>
+</body>
+</html>

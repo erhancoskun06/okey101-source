@@ -1,0 +1,434 @@
+{
+  "source": "/Users/Erhan/Documents/Uygulamalar/101",
+  "version": "1.2.0 (6)",
+  "files": [
+    {
+      "path": "iOS/ExportOptions.plist",
+      "sha256": "65d28e87d9ba9a70cec8314f162b1dfeed12f0a58d5ffddd23d6a359429ba5e6",
+      "bytes": 500
+    },
+    {
+      "path": "iOS/Okey101/App/MainTabView.swift",
+      "sha256": "d8730a5579f74b8aea8c846d8be05e77fd88e993a1a491c00cebee433eb61ae2",
+      "bytes": 8817
+    },
+    {
+      "path": "iOS/Okey101/App/Okey101App.swift",
+      "sha256": "947621f16d348900f8c3f4368270ace75ec62cbd8dcbf2ed965ebe30b3549390",
+      "bytes": 2166
+    },
+    {
+      "path": "iOS/Okey101/Design/Components/OkeyTileView.swift",
+      "sha256": "39444e20738cb217c7a2b8c74902f51ba9d18295e23326e0ea6681932c0bf23d",
+      "bytes": 15483
+    },
+    {
+      "path": "iOS/Okey101/Design/DesignSystem.swift",
+      "sha256": "1a4174bfedff3770515ba02e99dbf82adc1bc4511476fc1f3508ed19ceb7e8ed",
+      "bytes": 27454
+    },
+    {
+      "path": "iOS/Okey101/Design/Theme.swift",
+      "sha256": "e3b0cdce9349719d5b1fd1ae6c55309e6b1bf16dc5d4e64741b52138de46d2a9",
+      "bytes": 4248
+    },
+    {
+      "path": "iOS/Okey101/Info.plist",
+      "sha256": "db2639225fa265744610e67bf976cbbbe86949af6eb3ed3456ac74da86cf23af",
+      "bytes": 1043
+    },
+    {
+      "path": "iOS/Okey101/Models/Models.swift",
+      "sha256": "24c7219e69e41a18ca7d77e56d4c28711804f51c8fffb9afe31c81aa8e3daad9",
+      "bytes": 10662
+    },
+    {
+      "path": "iOS/Okey101/Networking/APIClient.swift",
+      "sha256": "c684c7c0b5d58ff230b1f550e6c4edbe015ab44d762ef3b017a75f8adfd8b34c",
+      "bytes": 6517
+    },
+    {
+      "path": "iOS/Okey101/Networking/DebugMock.swift",
+      "sha256": "8508ae08c5d026e068cf912c8e956cb2717eaf1ed1dca8502536cdd0dd09fc73",
+      "bytes": 12849
+    },
+    {
+      "path": "iOS/Okey101/Okey101.entitlements",
+      "sha256": "f93f251c515f4676abe763378b494bb0cc5642a33e193d232f5b44cf0a9d6e48",
+      "bytes": 365
+    },
+    {
+      "path": "iOS/Okey101/Resources/Assets.xcassets/AccentColor.colorset/Contents.json",
+      "sha256": "8199a980d6210df8730ca15673e5059f03dee3ff5ed03dbd15315d1400925ced",
+      "bytes": 329
+    },
+    {
+      "path": "iOS/Okey101/Resources/Assets.xcassets/AppIcon.appiconset/Contents.json",
+      "sha256": "f19caa7b538e1b4b9fd3baf6ffb2d5f0f8d15fb7c0a0fef0666f270159e2dd9c",
+      "bytes": 213
+    },
+    {
+      "path": "iOS/Okey101/Resources/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
+      "sha256": "4cd994c799bb25bf85375fa12a32d875cb7b8aeecef7e05b49a241ca8b138e28",
+      "bytes": 1516965
+    },
+    {
+      "path": "iOS/Okey101/Resources/Assets.xcassets/AppLogo.imageset/AppLogo.png",
+      "sha256": "4cd994c799bb25bf85375fa12a32d875cb7b8aeecef7e05b49a241ca8b138e28",
+      "bytes": 1516965
+    },
+    {
+      "path": "iOS/Okey101/Resources/Assets.xcassets/AppLogo.imageset/Contents.json",
+      "sha256": "a3e6d94d30b6114b2d19e002567561c2d3a1c05edeb525beebe11c4b22f2b99c",
+      "bytes": 305
+    },
+    {
+      "path": "iOS/Okey101/Resources/Assets.xcassets/AppLogo.png",
+      "sha256": "4cd994c799bb25bf85375fa12a32d875cb7b8aeecef7e05b49a241ca8b138e28",
+      "bytes": 1516965
+    },
+    {
+      "path": "iOS/Okey101/Resources/Assets.xcassets/Contents.json",
+      "sha256": "0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b",
+      "bytes": 63
+    },
+    {
+      "path": "iOS/Okey101/Resources/PrivacyInfo.xcprivacy",
+      "sha256": "7cf86afdc12db541fcd658830e222ce0f33aca31801af7c68e5dd8fd64c335b2",
+      "bytes": 3694
+    },
+    {
+      "path": "iOS/Okey101/Services/AuthService.swift",
+      "sha256": "77b10edcb1b8011c7646980b8c5822c50cb23b5478cb1babc34a29d14bd948dd",
+      "bytes": 5040
+    },
+    {
+      "path": "iOS/Okey101/Services/GameLogicService.swift",
+      "sha256": "276ee4ded8903b7e35b12b0db32e6c73dddab7e209184e6f1deaa1d2f5d413f7",
+      "bytes": 9649
+    },
+    {
+      "path": "iOS/Okey101/Services/ModerationService.swift",
+      "sha256": "92d8ef8294e3a0348c9987363c8ef528583dd404a0277a102900f682da32ffaf",
+      "bytes": 1746
+    },
+    {
+      "path": "iOS/Okey101/Services/PushService.swift",
+      "sha256": "e8df7d6c0781e0c57072f4e6dd6a83cf06aa5c1a9ed9ff0ac39cabf4d1806533",
+      "bytes": 5561
+    },
+    {
+      "path": "iOS/Okey101/Services/SyncService.swift",
+      "sha256": "220d0434d7c678d4ab04b2ef48369aa9d7b9d2deac119c11fe4a6e2c3812303d",
+      "bytes": 3300
+    },
+    {
+      "path": "iOS/Okey101/Views/Admin/AdminView.swift",
+      "sha256": "6c36770f46122d4b2df99f1234eb52803046b5f81cfa558d1162d186b120246c",
+      "bytes": 41009
+    },
+    {
+      "path": "iOS/Okey101/Views/Auth/LegalView.swift",
+      "sha256": "9e1cb3e31699605cb7ec2b90154afcfb9ea299d763cd957c665170ade62ee42a",
+      "bytes": 9984
+    },
+    {
+      "path": "iOS/Okey101/Views/Auth/ModerationViews.swift",
+      "sha256": "1e590553781f198ba5ade81f8ae8c731cd4e17552aeb3c35a65d9ab788fe8399",
+      "bytes": 10896
+    },
+    {
+      "path": "iOS/Okey101/Views/Auth/OnboardingView.swift",
+      "sha256": "8e571454c013261c38124d6f27c0e999722351e32fd2f9a3eb5a51de215fe3a8",
+      "bytes": 18402
+    },
+    {
+      "path": "iOS/Okey101/Views/Auth/ProfileView.swift",
+      "sha256": "211377bbc9e302aac86a85c02ee3039319b2f8dad215577119267e2d987f9c7c",
+      "bytes": 32735
+    },
+    {
+      "path": "iOS/Okey101/Views/Game/GameDetailView.swift",
+      "sha256": "d53d4f1f656d8dd7a8719caf57bc898b5dbe5daff71bb7c01a3a794b0ed31ea0",
+      "bytes": 30994
+    },
+    {
+      "path": "iOS/Okey101/Views/Game/GameOverView.swift",
+      "sha256": "1319df31db8e6f992be706a6e2e795390b1541534bdca0eef39c46dabcfaaf1f",
+      "bytes": 36388
+    },
+    {
+      "path": "iOS/Okey101/Views/Game/HandEntryFormView.swift",
+      "sha256": "b9293572b6efaec739853da2fb43fd4f2450b1571fd5c031fd302ee400ef1398",
+      "bytes": 25981
+    },
+    {
+      "path": "iOS/Okey101/Views/Game/HandsListView.swift",
+      "sha256": "3f9a1930f0028b9877e57d2f7eec00a9458c2544ce1a16523ca954df4b42e7bf",
+      "bytes": 20186
+    },
+    {
+      "path": "iOS/Okey101/Views/Group/CreateGroupView.swift",
+      "sha256": "159dad5a4f70162788611c5a6a17c275b8fa7de01a1c6f41c294c0bd0c25bf2b",
+      "bytes": 32328
+    },
+    {
+      "path": "iOS/Okey101/Views/Group/GroupDetailView.swift",
+      "sha256": "48f9bf441e32433edbcdaf93a58512fc1319420dae08e367aaa55a4d7ea84146",
+      "bytes": 56616
+    },
+    {
+      "path": "iOS/Okey101/Views/Group/GroupListView.swift",
+      "sha256": "d7d15e9a7da0fa16d17755f8c10b2f83336ee908998440a637902ad3ef060621",
+      "bytes": 26500
+    },
+    {
+      "path": "iOS/Okey101/Views/Group/JoinGroupView.swift",
+      "sha256": "4a41b60f432b63d80765030bb70518170036a22d4460fb144f758e13b0c660d9",
+      "bytes": 12797
+    },
+    {
+      "path": "iOS/Okey101/Views/NewGame/NewGameWizardView.swift",
+      "sha256": "9a2ef20903bcd2fe41b4b72267f1be577657a86532833d54e951497f7b086c2d",
+      "bytes": 69894
+    },
+    {
+      "path": "iOS/Okey101/Views/Rules/RulesView.swift",
+      "sha256": "63c4b7324e5a8a83c0c5197fa7d480f456d9382ebdd240ed3203e5b60a3527fc",
+      "bytes": 9687
+    },
+    {
+      "path": "iOS/Okey101/Views/Shared/ViewModifiers.swift",
+      "sha256": "5e261500c71b179f260db1f52b848ccbb8977f703589aae62b58a510ac09f1e0",
+      "bytes": 9911
+    },
+    {
+      "path": "iOS/Okey101/Views/Stats/PlayerStatCardView.swift",
+      "sha256": "02205b6278d571d264f243e5143512493bb86e2338ce1dc12c614c8c3f8bec3a",
+      "bytes": 10177
+    },
+    {
+      "path": "iOS/Okey101/Views/Stats/StatsView.swift",
+      "sha256": "cb8a5eeef74dab34b256ebf831da86fbc2ab70745b639201167946f6f7a6830b",
+      "bytes": 18160
+    },
+    {
+      "path": "iOS/Okey101.xcodeproj/project.pbxproj",
+      "sha256": "e7fea454243e8170289310267315af59180a5e0caf59577ca0e7fd13c12fd7bf",
+      "bytes": 29161
+    },
+    {
+      "path": "iOS/Okey101.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+      "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f",
+      "bytes": 135
+    },
+    {
+      "path": "iOS/Okey101.xcodeproj/xcshareddata/xcschemes/Okey101.xcscheme",
+      "sha256": "903ed46e7326aa37bac2635107c7071c6e42c3024b144abb45b726b3da8d0c1f",
+      "bytes": 3464
+    },
+    {
+      "path": "iOS/project.yml",
+      "sha256": "e1d7a39f797434cba528f91b881a9b41c54e5875549011992138b03083fb718b",
+      "bytes": 1762
+    },
+    {
+      "path": "docs/01-OYUN-KURALLARI.md",
+      "sha256": "07b86d4370555666664418f4b7d574904ecc36ca0d3c5577dbea06d534228ca4",
+      "bytes": 5232
+    },
+    {
+      "path": "docs/02-VERI-MODELI.md",
+      "sha256": "8a7c32556c2e899083e031cf9f33529d6edd022890c8478ccc2d0d242b091215",
+      "bytes": 7479
+    },
+    {
+      "path": "docs/03-API-DOKUMANI.md",
+      "sha256": "6c54fc1e94b22860c73c08b276cffbc6134d0aceee178a386f64f686b65b0f2c",
+      "bytes": 8450
+    },
+    {
+      "path": "docs/04-EKRANLAR-VE-AKIS.md",
+      "sha256": "d186961e053b6e0ed8fa7116b299f0bafe49a9a9886915d6662fac2de25148e2",
+      "bytes": 9604
+    },
+    {
+      "path": "docs/05-IOS-UYGULAMA-PLANI.md",
+      "sha256": "df160c31f74e909c879ae87a7a7bc5bdb08515d884d758eda5e65af1c6625e69",
+      "bytes": 12362
+    },
+    {
+      "path": "docs/06-KRITIK-OYUN-MANTIGI.md",
+      "sha256": "510f3bd690cb0f5fed7795905fe95cb17afe70dfe058bff53c583e0ef7beaba9",
+      "bytes": 6305
+    },
+    {
+      "path": "docs/07-KULLANICI-VE-GRUP-SISTEMI.md",
+      "sha256": "2a383e20b1f534cb784677c7e7f1bee3ce5a231da8de4f0677886a84cd2190d9",
+      "bytes": 10407
+    },
+    {
+      "path": "docs/08-IS-PLANI.md",
+      "sha256": "7fcc739c002da3b9b969f10e84cb248678536996c7729691f1a984422397a37a",
+      "bytes": 24071
+    },
+    {
+      "path": "docs/PRIVACY.md",
+      "sha256": "08086444a7330b2bb12111e5e7f39b264bbfd418f7c5be5c80943dd250e08ed1",
+      "bytes": 3189
+    },
+    {
+      "path": "docs/README.md",
+      "sha256": "e7841566e4310f362cdb0289d94b4254646edf3f04c41794b7a481e2fc9309f0",
+      "bytes": 1705
+    },
+    {
+      "path": "docs/SUPPORT.md",
+      "sha256": "6629a860caeda75f59ba9fa97aa863f14e4c2185dbe9ee475f022f5e98362d8b",
+      "bytes": 1811
+    },
+    {
+      "path": "docs/TAS-SAYIM-KURALLARI.md",
+      "sha256": "49e979a2b139f2cc6ece5ee467321a65532e4f1be07e84c615cf03c0f6275519",
+      "bytes": 3454
+    },
+    {
+      "path": "assets/app.css",
+      "sha256": "601d9b1aafe60d1cfc9598626f5d91ca44c015cf61a2f6fc2d0edb0b301bd82d",
+      "bytes": 1849
+    },
+    {
+      "path": "assets/app.js",
+      "sha256": "3281d40ca91dafaa86f8545f7103c14d3ebee90aff82ef7758b99d5f79e3ef4c",
+      "bytes": 3036
+    },
+    {
+      "path": "README.txt",
+      "sha256": "6bdb1bbe5594357b7b55c31e9fd9ce7171690915283d43b4cd7e3f9e70651a04",
+      "bytes": 552
+    },
+    {
+      "path": "apple-app-site-association",
+      "sha256": "438c9b1534d12bc281fa0fc101515998afb8458d3cb0081b4720badc7cef035e",
+      "bytes": 59
+    },
+    {
+      "path": ".htaccess",
+      "sha256": "0ecc20d2dcd6972afc4c82913862c7922f72f8ce7fad6d62ea4dd0ed1dbda4cf",
+      "bytes": 211
+    },
+    {
+      "path": "admin.html",
+      "sha256": "d5f6c5a464b5b753c89f7a5b7246314252ad306720eebcb3badef4410d1002ba",
+      "bytes": 16129
+    },
+    {
+      "path": "admin_login.html",
+      "sha256": "e16f8e29594e34ee5d08f951409ad8e942ef2cff0020f3ca866ae834be61bab9",
+      "bytes": 3067
+    },
+    {
+      "path": "api.php",
+      "sha256": "4ef5c58e375bfc4de882065e40b8af8eacc67326d109ae152a2f8ae0cd646bec",
+      "bytes": 24918
+    },
+    {
+      "path": "api_mobile.php",
+      "sha256": "86f9c2a74a9e3fdb3f59fe6d96b3d31e05c71acccbcb4d682d0f3658a8d3c635",
+      "bytes": 96357,
+      "original_sha256": "077c90b264c58b218cea12170de7f4eebc2a91913f0e5fed18773115a7ac3002",
+      "sanitized": "Inline SMTP password replaced by OKEY_SMTP_PASSWORD environment variable."
+    },
+    {
+      "path": "auth_admin.php",
+      "sha256": "9c28089ce3cf91c084891ea5a330444c0349b41600c2a6287d9b7e036569bdaf",
+      "bytes": 2384
+    },
+    {
+      "path": "dashboard.html",
+      "sha256": "95ef49fbea2827e957910350768f4ff0367e5964e568ee3c4af51f5edbaaba25",
+      "bytes": 16165
+    },
+    {
+      "path": "db.php",
+      "sha256": "3b6cc71e4dec0ccba34ce4e419d3ec0be0e63b2d479570ff42340c9b73d76fe2",
+      "bytes": 377
+    },
+    {
+      "path": "game.html",
+      "sha256": "3329ccbc9dfcd5b9dd61135f3afee71daf48c5b88e39388ab05f7a993020f399",
+      "bytes": 6997
+    },
+    {
+      "path": "game.js",
+      "sha256": "452d81fd0704e112da113577b117c7aa701f8ee0f51568767c62c1990cd11969",
+      "bytes": 20137
+    },
+    {
+      "path": "index.html",
+      "sha256": "f8e993d6d132418fc14bc40b57c86fb25578dde0b27cdf6cec168ffee89f0913",
+      "bytes": 236
+    },
+    {
+      "path": "migrate_email_auth.php",
+      "sha256": "2a871b757257efb88b505119fd500cdb5f875c960c92f021743c554addeb1ef6",
+      "bytes": 2705
+    },
+    {
+      "path": "migrate_rules.sql",
+      "sha256": "391bb7a8dacea7883a8750b72b0a389d16607e7bf69c22bf7becfd133d1f7121",
+      "bytes": 250
+    },
+    {
+      "path": "migrate_users_groups.sql",
+      "sha256": "a86bd427e3e0b67900adb739278b38b8cb5726c185dc8fa2cbb10cc2a1e3c755",
+      "bytes": 4798
+    },
+    {
+      "path": "new-game.html",
+      "sha256": "1098576728e65037b2787ce870532488708e60fdc100a1c67660fce87a9eefb4",
+      "bytes": 22350
+    },
+    {
+      "path": "rules.html",
+      "sha256": "7a5db9ae0c6ecf060a7f70eb2e9b974f84f9eed035425528999c9db6ecdfc959",
+      "bytes": 2131
+    },
+    {
+      "path": "rules.js",
+      "sha256": "60178071955fb49f5ee9cb4f454d3d6b3b001abd98fafe44366b923f2dfb9d42",
+      "bytes": 869
+    },
+    {
+      "path": "schema.sql",
+      "sha256": "669d819fa0cd5cc598c0064193d4c53c9340e7ceb1f311ca89b8dd4e8e7b3804",
+      "bytes": 2369
+    },
+    {
+      "path": "stats.html",
+      "sha256": "79d211e64b127ce06e2a7c5aeefa6dc0ef5691c884a6aafd0fb47a7e0739e84b",
+      "bytes": 7191
+    },
+    {
+      "path": "stats.js",
+      "sha256": "ff3b8cbe431ac1a3ac4687d9d6b7f49b6d8f10d408c9e89bb744cb53a224817d",
+      "bytes": 10193
+    },
+    {
+      "path": "utils.php",
+      "sha256": "32f49d7b6ea77c385184d7cff2692306a00aaec7708e9a8c244c8a728c459a02",
+      "bytes": 1658
+    }
+  ],
+  "excluded": [
+    "iOS/.DS_Store",
+    "iOS/Okey101-1.2.0-build6.ipa",
+    "iOS/Okey101.xcodeproj/project.xcworkspace/xcuserdata",
+    "iOS/KURULUM.md",
+    "docs/APP_STORE_REHBER.md",
+    "docs/APP_STORE_SUBMISSION.md",
+    "config.php",
+    "AuthKey_*.p8",
+    "seed_demo_account.php"
+  ]
+}

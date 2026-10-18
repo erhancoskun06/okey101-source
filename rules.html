@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="tr" class="h-full">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="app-base" content="/okey101" />
+  <title>Okey101 • Oyun Kuralları</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./assets/app.css" />
+  <style>
+    @keyframes popIn { from { transform: translateY(6px); opacity: .0 } to { transform: translateY(0); opacity: 1 } }
+    .pop { animation: popIn .35s ease-out both; }
+  </style>
+  <script>(function(){const m=document.querySelector('meta[name="app-base"]');window.APP_BASE=(m&&m.content)?m.content:"";})();</script>
+</head>
+<body class="h-full bg-slate-950 text-slate-100">
+  <div class="min-h-full">
+    <header class="sticky top-0 z-20 backdrop-blur bg-slate-950/60 border-b border-white/10">
+      <div class="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
+        <div>
+          <div class="text-lg sm:text-xl font-bold tracking-tight">Oyun Kuralları</div>
+          <div class="text-sm text-slate-300 mt-1">Kayıtlı kuralları görüntüle</div>
+        </div>
+        <div class="flex gap-2">
+          <a href="./dashboard.html" class="px-4 py-2 rounded-2xl bg-white/5 active:bg-white/10 border border-white/10 text-sm">Dashboard</a>
+          <a href="./admin.html#rules" class="px-4 py-2 rounded-2xl bg-white/5 active:bg-white/10 border border-white/10 text-sm">Düzenle (Admin)</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 py-6 pb-24 space-y-4">
+      <section class="rounded-3xl p-4 border border-white/10 bg-white/5 pop">
+        <div class="font-semibold">Kurallar</div>
+        <div class="text-sm text-slate-300 mt-1">Not: Değişiklikler yalnızca admin panelinden yapılır.</div>
+        <div id="list" class="mt-3"></div>
+        <div id="msg" class="text-sm text-rose-200 mt-3"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./assets/app.js"></script>
+  <script src="./rules.js?v=1"></script>
+</body>
+</html>

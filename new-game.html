@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="tr" class="h-full">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="app-base" content="/okey101" />
+  <title>Okey101 • Yeni Oyun</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./assets/app.css" />
+  <script src="./assets/app.js"></script>
+  <script>(function(){const m=document.querySelector('meta[name="app-base"]');window.APP_BASE=(m&&m.content)?m.content:"";})();</script>
+</head>
+
+<body class="h-full text-slate-100">
+  <div class="min-h-full">
+    <header class="sticky top-0 z-30 backdrop-blur bg-black/20 border-b border-white/10">
+      <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+        <div>
+          <div class="text-xl font-bold tracking-tight">Yeni Oyun Kurulumu</div>
+          <div class="text-sm text-slate-400">Oyun modunu ve oyuncuları seçerek başlayın.</div>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="./dashboard.html" class="rounded-2xl px-4 py-2 bg-white/5 border border-white/10 hover:bg-white/10 text-sm">Ana Sayfa</a>
+          <a href="./admin.html" class="rounded-2xl px-4 py-2 bg-blue-500/15 border border-blue-500/25 hover:bg-blue-500/20 text-sm">Giriş Yap</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-6 pb-24 space-y-5">
+      <!-- Stepper (visual) -->
+      <section class="glass rounded-3xl p-4">
+        <div class="flex flex-wrap items-center gap-3 text-sm">
+          <div class="flex items-center gap-2">
+            <span class="h-7 w-7 rounded-2xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-emerald-200 font-semibold">1</span>
+            <span class="text-slate-300">Oyun Modu</span>
+          </div>
+          <span class="text-slate-600">—</span>
+          <div class="flex items-center gap-2">
+            <span class="h-7 w-7 rounded-2xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-emerald-200 font-semibold">2</span>
+            <span class="text-slate-300">Ayarlar</span>
+          </div>
+          <span class="text-slate-600">—</span>
+          <div class="flex items-center gap-2">
+            <span class="h-7 w-7 rounded-2xl bg-blue-500/20 border border-blue-500/30 flex items-center justify-center text-blue-200 font-semibold">3</span>
+            <span class="text-blue-200 font-semibold">Oyuncular</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Left column -->
+        <section class="space-y-5">
+          <!-- Selected mode -->
+          <div class="glass rounded-3xl p-5">
+            <div class="flex items-center justify-between">
+              <div class="flex items-start gap-3">
+                <div class="h-10 w-10 rounded-2xl bg-blue-500/15 border border-blue-500/25 flex items-center justify-center">
+                  <svg viewBox="0 0 24 24" class="h-5 w-5 text-blue-200" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/>
+                    <path d="M20 8v6"/><path d="M23 11h-6"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-xs text-slate-400">Seçilen Mod</div>
+                  <div id="modeLabel" class="text-lg font-bold">Eşli Oyun (Team)</div>
+                </div>
+              </div>
+
+              <div class="flex gap-2">
+                <button id="modeTeam" class="rounded-2xl px-4 py-2 bg-blue-500/20 border border-blue-500/30 hover:bg-blue-500/25 text-sm font-semibold">Eşli</button>
+                <button id="modeSolo" class="rounded-2xl px-4 py-2 bg-white/5 border border-white/10 hover:bg-white/10 text-sm font-semibold">Tekli</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Settings -->
+          <div class="glass rounded-3xl p-5">
+            <div class="flex items-center gap-2">
+              <div class="h-9 w-9 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center">
+                <svg viewBox="0 0 24 24" class="h-5 w-5 text-slate-300" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 1v2"/><path d="M12 21v2"/><path d="M4.22 4.22l1.42 1.42"/><path d="M18.36 18.36l1.42 1.42"/>
+                  <path d="M1 12h2"/><path d="M21 12h2"/><path d="M4.22 19.78l1.42-1.42"/><path d="M18.36 5.64l1.42-1.42"/>
+                  <circle cx="12" cy="12" r="4"/>
+                </svg>
+              </div>
+              <div>
+                <div class="text-lg font-bold">Oyun Ayarları</div>
+                <div class="text-sm text-slate-400">El sayısı ve ilk dağıtıcı</div>
+              </div>
+            </div>
+
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="text-sm text-slate-300">El Sayısı</label>
+                <div class="mt-2 flex items-center gap-2">
+                  <input id="hand_limit" type="number" min="1" value="11" class="w-full rounded-2xl px-4 py-3 bg-black/20 border border-white/10 focus:outline-none focus:border-blue-500/40" />
+                </div>
+                <div class="text-xs text-slate-500 mt-2">Varsayılan: 11</div>
+              </div>
+
+              <div>
+                <label class="text-sm text-slate-300">İlk Dağıtıcı</label>
+                <select id="dealer_start" class="mt-2 w-full rounded-2xl px-4 py-3 bg-black/20 border border-white/10 focus:outline-none focus:border-blue-500/40">
+                  <option value="0">Rastgele Seç</option>
+                  <option id="dealerOpt1" value="1">Oyuncu 1</option>
+                  <option id="dealerOpt2" value="2">Oyuncu 2</option>
+                  <option id="dealerOpt3" value="3">Oyuncu 3</option>
+                  <option id="dealerOpt4" value="4">Oyuncu 4</option>
+                </select>
+                <div class="text-xs text-slate-500 mt-2">Oyun başladığında otomatik döner</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Team box -->
+          <div id="teamBox" class="glass rounded-3xl p-5">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-lg font-bold">Takımlar ve Oyuncular</div>
+                <div class="text-sm text-slate-400">4 kişi • 2 takım</div>
+              </div>
+              <span class="text-xs rounded-2xl px-3 py-1 bg-blue-500/15 border border-blue-500/25 text-blue-200">Eşli Mod Aktif</span>
+            </div>
+
+            <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="card rounded-3xl p-4">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                  <div class="text-sm font-semibold text-slate-200"><span class="inline-block h-2 w-2 rounded-full bg-blue-400 mr-2"></span>1. Takım</div>
+                  <select id="teamA_sel" class="rounded-2xl px-3 py-2 bg-black/20 border border-white/10 text-sm w-full sm:w-[240px] select-truncate">
+                    <option value="">Takım seç (opsiyonel)</option>
+                  </select>
+                </div>
+                <input id="teamA_name" placeholder="Takım A" class="mt-3 w-full rounded-2xl px-4 py-3 bg-black/20 border border-white/10 focus:outline-none focus:border-blue-500/40" />
+                <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="text-xs text-slate-400">Oyuncu 1</label>
+                    <input id="p1" placeholder="İsim giriniz" class="mt-1 w-full rounded-2xl px-4 py-3 bg-black/20 border border-white/10 focus:outline-none focus:border-blue-500/40" />
+                  </div>
+                  <div>
+                    <label class="text-xs text-slate-400">Oyuncu 2</label>
+                    <input id="p2" placeholder="İsim giriniz" class="mt-1 w-full rounded-2xl px-4 py-3 bg-black/20 border border-white/10 focus:outline-none focus:border-blue-500/40" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="card rounded-3xl p-4">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                  <div class="text-sm font-semibold text-slate-200"><span class="inline-block h-2 w-2 rounded-full bg-rose-400 mr-2"></span>2. Takım</div>
+                  <select id="teamB_sel" class="rounded-2xl px-3 py-2 bg-black/20 border border-white/10 text-sm w-full sm:w-[240px] select-truncate">
+                    <option value="">Takım seç (opsiyonel)</option>
+                  </select>
+                </div>
+                <input id="teamB_name" placeholder="Takım B" class="mt-3 w-full rounded-2xl px-4 py-3 bg-black/20 border border-white/10 focus:outline-none focus:border-blue-500/40" />
+                <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="text-xs text-slate-400">Oyuncu 3</label>
+                    <input id="p3" placeholder="İsim giriniz" class="mt-1 w-full rounded-2xl px-4 py-3 bg-black/20 border border-white/10 focus:outline-none focus:border-blue-500/40" />
+                  </div>
+                  <div>
+                    <label class="text-xs text-slate-400">Oyuncu 4</label>
+                    <input id="p4" placeholder="İsim giriniz" class="mt-1 w-full rounded-2xl px-4 py-3 bg-black/20 border border-white/10 focus:outline-none focus:border-blue-500/40" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Solo box -->
+          <div id="soloBox" class="hidden glass rounded-3xl p-5">
+            <div class="text-lg font-bold">Oyuncular</div>
+            <div class="text-sm text-slate-400">3 kişi • Tekli (bireysel)</div>
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div><label class="text-xs text-slate-400">Oyuncu 1</label><input id="s1" placeholder="İsim giriniz" class="mt-1 w-full rounded-2xl px-4 py-3 bg-black/20 border border-white/10 focus:outline-none focus:border-blue-500/40" /></div>
+              <div><label class="text-xs text-slate-400">Oyuncu 2</label><input id="s2" placeholder="İsim giriniz" class="mt-1 w-full rounded-2xl px-4 py-3 bg-black/20 border border-white/10 focus:outline-none focus:border-blue-500/40" /></div>
+              <div><label class="text-xs text-slate-400">Oyuncu 3</label><input id="s3" placeholder="İsim giriniz" class="mt-1 w-full rounded-2xl px-4 py-3 bg-black/20 border border-white/10 focus:outline-none focus:border-blue-500/40" /></div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button id="start" class="w-full rounded-2xl px-5 py-4 bg-blue-500/25 border border-blue-500/35 hover:bg-blue-500/30 font-semibold">
+              ▶ Oyunu Başlat
+            </button>
+            <a href="./dashboard.html" class="shrink-0 rounded-2xl px-5 py-4 bg-white/5 border border-white/10 hover:bg-white/10 font-semibold">
+              Geri Dön
+            </a>
+          </div>
+
+          <div id="msg" class="text-sm text-rose-200"></div>
+        </section>
+
+        <!-- Right column: Seating -->
+        <section class="glass rounded-3xl p-5">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-lg font-bold">Oturma Düzeni</div>
+              <div class="text-sm text-slate-400">Dağıtıcı sırası bu düzene göre döner</div>
+            </div>
+            <button id="resetSeats" type="button" class="rounded-2xl px-3 py-2 bg-white/5 border border-white/10 hover:bg-white/10 text-sm">Sıfırla</button>
+          </div>
+
+          <div class="mt-5 relative">
+            <div class="mx-auto w-[320px] h-[320px] rounded-full border border-white/10 bg-black/20 flex items-center justify-center">
+              <div class="w-[140px] h-[140px] rounded-3xl border border-white/10 bg-white/5 flex flex-col items-center justify-center gap-2">
+                <div class="h-9 w-9 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center">
+                  <svg viewBox="0 0 24 24" class="h-5 w-5 text-slate-300" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 21h18"/><path d="M7 21V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v14"/>
+                    <path d="M9 10h6"/>
+                  </svg>
+                </div>
+                <div class="text-xs text-slate-400">MASA</div>
+              </div>
+
+              <!-- Seats -->
+              <div class="absolute top-3 left-1/2 -translate-x-1/2">
+                <div class="text-center">
+                  <div class="text-xs text-slate-400 mb-1">Koltuk 2</div>
+                  <select id="seat2" class="rounded-2xl px-3 py-2 bg-black/30 border border-white/10 text-sm w-[200px] max-w-[78vw] select-truncate"></select>
+                </div>
+              </div>
+
+              <div class="absolute bottom-3 left-1/2 -translate-x-1/2">
+                <div class="text-center">
+                  <div class="text-xs text-slate-400 mb-1">Koltuk 1</div>
+                  <select id="seat1" class="rounded-2xl px-3 py-2 bg-black/30 border border-white/10 text-sm w-[200px] max-w-[78vw] select-truncate"></select>
+                </div>
+              </div>
+
+              <div class="absolute left-3 top-1/2 -translate-y-1/2">
+                <div class="text-center">
+                  <div class="text-xs text-slate-400 mb-1">Koltuk 4</div>
+                  <select id="seat4" class="rounded-2xl px-3 py-2 bg-black/30 border border-white/10 text-sm w-[200px] max-w-[78vw] select-truncate"></select>
+                </div>
+              </div>
+
+              <div class="absolute right-3 top-1/2 -translate-y-1/2">
+                <div class="text-center">
+                  <div class="text-xs text-slate-400 mb-1">Koltuk 3</div>
+                  <select id="seat3" class="rounded-2xl px-3 py-2 bg-black/30 border border-white/10 text-sm w-[200px] max-w-[78vw] select-truncate"></select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 card rounded-3xl p-4 text-sm text-slate-300">
+            <div class="flex items-center gap-3 flex-wrap">
+              <span class="inline-flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-blue-400"></span>Takım A</span>
+              <span class="inline-flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-rose-400"></span>Takım B</span>
+              <span class="inline-flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-amber-400"></span>Dağıtıcı</span>
+            </div>
+            <div class="text-xs text-slate-500 mt-2">Not: Takımlı modda koltuklar sadece dağıtıcı sırasını etkiler.</div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script>
+
+  const $=(id)=>document.getElementById(id);
+  let mode='team'; let teams=[];
+
+
+  function playerNamesTeam(){
+    return [
+      $('p1').value.trim(),
+      $('p2').value.trim(),
+      $('p3').value.trim(),
+      $('p4').value.trim()
+    ];
+  }
+
+  function optionLabel(i, name){
+    const n = (name||"").trim();
+    return n ? n : `Oyuncu ${i}`;
+  }
+
+  function fillSeatSelects(){
+    const names = playerNamesTeam();
+    const opts = [1,2,3,4].map((i)=>({v:i, t: optionLabel(i, names[i-1])}));
+    ['seat1','seat2','seat3','seat4'].forEach((id, posIdx)=>{
+      const sel=$(id);
+      if(!sel) return;
+      const cur = Number(sel.value||0) || (posIdx+1);
+      sel.innerHTML = opts.map(o=>`<option value="${o.v}">${o.t}</option>`).join('');
+      // preserve selection if possible
+      sel.value = String(cur);
+    });
+    // update dealer dropdown labels (start dealer is a PLAYER index, not a seat)
+    const o1=$('dealerOpt1'),o2=$('dealerOpt2'),o3=$('dealerOpt3'),o4=$('dealerOpt4');
+    if(o1) o1.textContent = optionLabel(1, names[0]);
+    if(o2) o2.textContent = optionLabel(2, names[1]);
+    if(o3) o3.textContent = optionLabel(3, names[2]);
+    if(o4) o4.textContent = optionLabel(4, names[3]);
+  }
+
+  function validateSeating(){
+    const ids = ['seat1','seat2','seat3','seat4'].map(id=>Number($(id)?.value||0));
+    if(ids.some(x=>!x)) return {ok:false, msg:'Lütfen oturma düzeninde 4 koltuğu da seçin.'};
+    const set = new Set(ids);
+    if(set.size !== 4) return {ok:false, msg:'Oturma düzeninde aynı oyuncu birden fazla koltuğa seçilemez.'};
+
+    // Dağıtıcı sırası: masa etrafında saat yönünün tersine (CCW) koltukları takip eder.
+    // UI yerleşimi: 1=Alt, 2=Üst, 3=Sağ, 4=Sol
+    // Sıra: Koltuk 1 → Koltuk 3 → Koltuk 2 → Koltuk 4
+    // (Hangi oyuncu başladıysa, bu sıra bozulmadan devam eder.)
+    // UI yerleşimi: Koltuk1=Alt, Koltuk2=Üst, Koltuk3=Sağ, Koltuk4=Sol
+    // Masa etrafında saat yönünün tersine (CCW) ilerlemek için sıralama:
+    // Koltuk 1 → Koltuk 3 → Koltuk 2 → Koltuk 4
+    const seatOrder = [ids[0], ids[2], ids[1], ids[3]];
+    return {ok:true, seat: seatOrder.join(',')};
+  }
+
+
+  function setMode(m){
+    mode=m;
+    $('modeTeam').className = m==='team' ? 'px-4 py-3 rounded-2xl bg-emerald-600 active:bg-emerald-500 font-semibold' : 'px-4 py-3 rounded-2xl bg-white/5 active:bg-white/10 border border-white/10';
+    $('modeSolo').className = m==='solo' ? 'px-4 py-3 rounded-2xl bg-emerald-600 active:bg-emerald-500 font-semibold' : 'px-4 py-3 rounded-2xl bg-white/5 active:bg-white/10 border border-white/10';
+    $('teamBox').classList.toggle('hidden', m!=='team');
+    $('soloBox').classList.toggle('hidden', m!=='solo');
+  }
+  $('modeTeam').addEventListener('click', ()=>setMode('team'));
+  $('modeSolo').addEventListener('click', ()=>setMode('solo'));
+
+  function fillSelect(sel, items){
+    sel.innerHTML = '<option value="">(Seç)</option>' + items.map(t=>`<option value="${t.id}">${t.name} • ${t.p1}/${t.p2}</option>`).join('');
+  }
+  function applyTeam(selId, nameId, pA, pB){
+    const id=Number($(selId).value||0); const t=teams.find(x=>Number(x.id)===id); if(!t) return;
+    $(nameId).value=t.name; $(pA).value=t.p1; $(pB).value=t.p2;
+    fillSeatSelects();
+  }
+
+  (async ()=>{
+    const res=await api('teams/list');
+    teams=res.ok?(res.data.teams||[]):[];
+    fillSelect($('teamA_sel'), teams); fillSelect($('teamB_sel'), teams);
+    $('teamA_sel').addEventListener('change', ()=>applyTeam('teamA_sel','teamA_name','p1','p2'));
+    $('teamB_sel').addEventListener('change', ()=>applyTeam('teamB_sel','teamB_name','p3','p4'));
+    fillSeatSelects();
+    ['p1','p2','p3','p4'].forEach(id=>$(''+id).addEventListener('input', fillSeatSelects));
+    ['seat1','seat2','seat3','seat4'].forEach(id=>$(id).addEventListener('change', ()=>{ $('msg').textContent=''; }));
+  })();
+
+  $('start').addEventListener('click', async ()=>{
+    $('msg').textContent='';
+    const hand_limit=Number($('hand_limit').value||11);
+    const dealer_start=Number($('dealer_start').value||1);
+    let payload={mode,hand_limit,dealer_start};
+
+    if(mode==='team'){
+      payload.teamA_id = $('teamA_sel').value ? Number($('teamA_sel').value) : null;
+      payload.teamB_id = $('teamB_sel').value ? Number($('teamB_sel').value) : null;
+      payload.teamA_name=$('teamA_name').value.trim(); payload.teamB_name=$('teamB_name').value.trim();
+      payload.p1=$('p1').value.trim(); payload.p2=$('p2').value.trim(); payload.p3=$('p3').value.trim(); payload.p4=$('p4').value.trim();
+    } else {
+      payload.players_count=3;
+      payload.p1=$('s1').value.trim(); payload.p2=$('s2').value.trim(); payload.p3=$('s3').value.trim(); payload.p4='';
+    }
+    if(mode==='team'){
+      if(!payload.teamA_name||!payload.teamB_name||!payload.p1||!payload.p2||!payload.p3||!payload.p4){
+        $('msg').textContent='Lütfen takım adları ve 4 oyuncu adını girin (veya kayıtlı takım seçin).';
+        return;
+      }
+    } else {
+      if(!payload.p1||!payload.p2||!payload.p3){
+        $('msg').textContent='Lütfen 3 oyuncu adını girin.'; return;
+      }
+    }
+    const res=await api('games/create',{body:payload});
+    if(!res.ok){ $('msg').textContent='Hata: '+(res.data.error||'unknown'); return; }
+    if(mode==='team'){
+      const v = validateSeating();
+      if(!v.ok){ $('msg').textContent=v.msg; return; }
+      // Persist seat order so "Devam Et" links without &seat can still compute dealer order correctly
+      try{ localStorage.setItem(`okey101_seat_${res.data.id}`, v.seat); }catch(e){}
+      location.href = `${BASE}/game.html?id=${res.data.id}&seat=${encodeURIComponent(v.seat)}`;
+    } else {
+      location.href = `${BASE}/game.html?id=${res.data.id}`;
+    }
+  });
+  
+  // UI enhancements: reset seats button just triggers existing logic if present
+  document.getElementById('resetSeats')?.addEventListener('click', ()=>{
+    try{
+      ['seat1','seat2','seat3','seat4'].forEach((k,i)=>{
+        const el=document.getElementById(k);
+        if(el) el.value=String(i+1);
+      });
+      // If app script defines fillSeatSelects/validateSeat, let it run via change events
+      ['seat1','seat2','seat3','seat4'].forEach(k=>document.getElementById(k)?.dispatchEvent(new Event('change')));
+    }catch(e){}
+  });
+
+  // Mode label reflect
+  const _setModeLabel = ()=>{
+    const m = (typeof mode !== 'undefined') ? mode : 'team';
+    document.getElementById('modeLabel').textContent = (m==='team') ? 'Eşli Oyun (Team)' : 'Tekli Oyun (Solo)';
+  };
+  setTimeout(_setModeLabel, 50);
+  ['modeTeam','modeSolo'].forEach(id=>{
+    document.getElementById(id)?.addEventListener('click', ()=>setTimeout(_setModeLabel, 0));
+  });
+  </script>
+</body>
+</html>

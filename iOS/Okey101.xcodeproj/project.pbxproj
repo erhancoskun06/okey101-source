@@ -1,0 +1,603 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		055BBCACE2A0D70AAAA8FD36 /* GameLogicService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1AB591A412EBE24031D27CE /* GameLogicService.swift */; };
+		0D9FC127E46BBF060156EB50 /* ModerationViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7D4720239214F47A1714B86 /* ModerationViews.swift */; };
+		115871D2749C07CDB6F51947 /* SyncService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E78DE2865E70E45BECF7193 /* SyncService.swift */; };
+		23058B82E76B96E96A3CFF81 /* GameOverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAF72BB70889194D0CA92E5C /* GameOverView.swift */; };
+		275E0B235B033DCDE115AC58 /* GroupListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFD66EF9A6205E8E25CF89D7 /* GroupListView.swift */; };
+		2D6FC28DA427C959226BD559 /* HandEntryFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59ABD106A9650EF0BD34B8A1 /* HandEntryFormView.swift */; };
+		2ED09E29B943DC814979ECC7 /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E6BA8AC276835B817673D8 /* APIClient.swift */; };
+		2F36ECF182917EE2E42673EF /* ModerationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30C469ADAC82761296EA8D21 /* ModerationService.swift */; };
+		40D95C02FCD50B261054BB5F /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94367942776E9AFBD21E6D94 /* DesignSystem.swift */; };
+		4273AC8BCE777FC8291AB230 /* RulesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D59836B0FB0E4757B94A3805 /* RulesView.swift */; };
+		43FB590DF980F4D5F5D91ABC /* ViewModifiers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C5176BD6B98277741BD8556 /* ViewModifiers.swift */; };
+		606F5FD321D6EC134C46B5BF /* CreateGroupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CED28ADD720C306B6AA6C4DF /* CreateGroupView.swift */; };
+		73C4F327A669E268C606EFB5 /* DebugMock.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEEC802B32A0637ECC29ACE8 /* DebugMock.swift */; };
+		79C9DA42464CFFFAFEC2C896 /* NewGameWizardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50CA3E851F1F815E017E0D39 /* NewGameWizardView.swift */; };
+		7D61DF329AB47F43B58B5FFF /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B1E00365532023CA2E5B92 /* Models.swift */; };
+		8AC41F43B5211D014645DEF4 /* AdminView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD8F66CB2ACF1158ED831F4A /* AdminView.swift */; };
+		8B7E21BBD9B7056ED91ED153 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BF032880CDAFB7F55E78847 /* MainTabView.swift */; };
+		A4AC514211426B4BA86034F7 /* GameDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA7B8F8EA4255E0336F02D77 /* GameDetailView.swift */; };
+		A4B15D430CCF82FDAC29B87F /* StatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE78FDFD8E1ED9ED1A63372F /* StatsView.swift */; };
+		A74F4FECD52C2D223B654289 /* HandsListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA681DDA2469D88CABEE8BE1 /* HandsListView.swift */; };
+		AE6D5D6DB4E8B7904BAFB541 /* PlayerStatCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADFFBEF10A98F731FA19E7B2 /* PlayerStatCardView.swift */; };
+		B3029BF6CA806398B8F2831B /* LegalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A184B2BD024888A331B69B1 /* LegalView.swift */; };
+		B3D02C3755AEA0656F3E659D /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 356317C06D4289D289707262 /* PrivacyInfo.xcprivacy */; };
+		B558B0C786D58AC78FBACC8C /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6015A469608C0875BC29BC41 /* OnboardingView.swift */; };
+		BF79844628452D878017F964 /* JoinGroupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 472C4FC0FF8C3A81ECB35598 /* JoinGroupView.swift */; };
+		CB52D674FEE282F5449EA6BB /* Okey101App.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8C46321D89AA7CBEA4B36BF /* Okey101App.swift */; };
+		DA21AA698DC16E5D3C3CA3C9 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 751A928B72B3C2AD3BDA2F2B /* Theme.swift */; };
+		DFD3A180415A3E651E895456 /* AuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F1CCDDBC7E50C9CBCFAC30A /* AuthService.swift */; };
+		E0839DA50263DA74474C9958 /* PushService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 704CC0F2F9A9A66B2C94F180 /* PushService.swift */; };
+		E26CDBF1990BE1417AECB7A5 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92CE296679DF0F78F7870A52 /* ProfileView.swift */; };
+		E29A5B4AAE92FAB2BDC0883D /* GroupDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBADD2655EFED0E86BA43AAE /* GroupDetailView.swift */; };
+		F4D26E0D30B8D1F116ACD7CF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3DA82BE335BDCAA3A10D8269 /* Assets.xcassets */; };
+		F58F228B7C5833F2C8C903BF /* OkeyTileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A41DA2F4B4396834BF3C1BD /* OkeyTileView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		30C469ADAC82761296EA8D21 /* ModerationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModerationService.swift; sourceTree = "<group>"; };
+		356317C06D4289D289707262 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		3A184B2BD024888A331B69B1 /* LegalView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegalView.swift; sourceTree = "<group>"; };
+		3CEFBEC6F4CF4EC75DA19447 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		3DA82BE335BDCAA3A10D8269 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		472C4FC0FF8C3A81ECB35598 /* JoinGroupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JoinGroupView.swift; sourceTree = "<group>"; };
+		50CA3E851F1F815E017E0D39 /* NewGameWizardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewGameWizardView.swift; sourceTree = "<group>"; };
+		59ABD106A9650EF0BD34B8A1 /* HandEntryFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HandEntryFormView.swift; sourceTree = "<group>"; };
+		5BF032880CDAFB7F55E78847 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
+		6015A469608C0875BC29BC41 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		60B5CEA2CB7DAB0030366A02 /* Okey101.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Okey101.entitlements; sourceTree = "<group>"; };
+		64E6BA8AC276835B817673D8 /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
+		6A41DA2F4B4396834BF3C1BD /* OkeyTileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OkeyTileView.swift; sourceTree = "<group>"; };
+		704CC0F2F9A9A66B2C94F180 /* PushService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PushService.swift; sourceTree = "<group>"; };
+		751A928B72B3C2AD3BDA2F2B /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		7C5176BD6B98277741BD8556 /* ViewModifiers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModifiers.swift; sourceTree = "<group>"; };
+		80EFAF02C39CF71F175E7227 /* Okey101.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Okey101.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8E78DE2865E70E45BECF7193 /* SyncService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncService.swift; sourceTree = "<group>"; };
+		8F1CCDDBC7E50C9CBCFAC30A /* AuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthService.swift; sourceTree = "<group>"; };
+		92CE296679DF0F78F7870A52 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
+		94367942776E9AFBD21E6D94 /* DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem.swift; sourceTree = "<group>"; };
+		A1B1E00365532023CA2E5B92 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		A7D4720239214F47A1714B86 /* ModerationViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModerationViews.swift; sourceTree = "<group>"; };
+		ADFFBEF10A98F731FA19E7B2 /* PlayerStatCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerStatCardView.swift; sourceTree = "<group>"; };
+		BA681DDA2469D88CABEE8BE1 /* HandsListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HandsListView.swift; sourceTree = "<group>"; };
+		BD8F66CB2ACF1158ED831F4A /* AdminView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdminView.swift; sourceTree = "<group>"; };
+		C8C46321D89AA7CBEA4B36BF /* Okey101App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Okey101App.swift; sourceTree = "<group>"; };
+		CED28ADD720C306B6AA6C4DF /* CreateGroupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateGroupView.swift; sourceTree = "<group>"; };
+		CFD66EF9A6205E8E25CF89D7 /* GroupListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroupListView.swift; sourceTree = "<group>"; };
+		D59836B0FB0E4757B94A3805 /* RulesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RulesView.swift; sourceTree = "<group>"; };
+		E1AB591A412EBE24031D27CE /* GameLogicService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameLogicService.swift; sourceTree = "<group>"; };
+		EE78FDFD8E1ED9ED1A63372F /* StatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsView.swift; sourceTree = "<group>"; };
+		EEEC802B32A0637ECC29ACE8 /* DebugMock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugMock.swift; sourceTree = "<group>"; };
+		FA7B8F8EA4255E0336F02D77 /* GameDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameDetailView.swift; sourceTree = "<group>"; };
+		FAF72BB70889194D0CA92E5C /* GameOverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameOverView.swift; sourceTree = "<group>"; };
+		FBADD2655EFED0E86BA43AAE /* GroupDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroupDetailView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		132ECC57351421C96D155CB1 /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				3A184B2BD024888A331B69B1 /* LegalView.swift */,
+				A7D4720239214F47A1714B86 /* ModerationViews.swift */,
+				6015A469608C0875BC29BC41 /* OnboardingView.swift */,
+				92CE296679DF0F78F7870A52 /* ProfileView.swift */,
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
+		2394636B309A3001FDEF874F /* Game */ = {
+			isa = PBXGroup;
+			children = (
+				FA7B8F8EA4255E0336F02D77 /* GameDetailView.swift */,
+				FAF72BB70889194D0CA92E5C /* GameOverView.swift */,
+				59ABD106A9650EF0BD34B8A1 /* HandEntryFormView.swift */,
+				BA681DDA2469D88CABEE8BE1 /* HandsListView.swift */,
+			);
+			path = Game;
+			sourceTree = "<group>";
+		};
+		3394B276629A9CE571F05889 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				A1B1E00365532023CA2E5B92 /* Models.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		53F7CA0530E2F1692B6C29DA /* Admin */ = {
+			isa = PBXGroup;
+			children = (
+				BD8F66CB2ACF1158ED831F4A /* AdminView.swift */,
+			);
+			path = Admin;
+			sourceTree = "<group>";
+		};
+		56AA32770788CE1EFFC228CB /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				53F7CA0530E2F1692B6C29DA /* Admin */,
+				132ECC57351421C96D155CB1 /* Auth */,
+				2394636B309A3001FDEF874F /* Game */,
+				5D0185A9B874B0EBD5677783 /* Group */,
+				A1300BE072FB776D9D7798D5 /* NewGame */,
+				E6138D674ACE92614C1DAD87 /* Rules */,
+				CA7DE922DB351BB6360FCB32 /* Shared */,
+				CCB07F47BF100913FCFBF498 /* Stats */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		593E6F74D4EA9DBC6EBB3A4F /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				8F1CCDDBC7E50C9CBCFAC30A /* AuthService.swift */,
+				E1AB591A412EBE24031D27CE /* GameLogicService.swift */,
+				30C469ADAC82761296EA8D21 /* ModerationService.swift */,
+				704CC0F2F9A9A66B2C94F180 /* PushService.swift */,
+				8E78DE2865E70E45BECF7193 /* SyncService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		5D0185A9B874B0EBD5677783 /* Group */ = {
+			isa = PBXGroup;
+			children = (
+				CED28ADD720C306B6AA6C4DF /* CreateGroupView.swift */,
+				FBADD2655EFED0E86BA43AAE /* GroupDetailView.swift */,
+				CFD66EF9A6205E8E25CF89D7 /* GroupListView.swift */,
+				472C4FC0FF8C3A81ECB35598 /* JoinGroupView.swift */,
+			);
+			path = Group;
+			sourceTree = "<group>";
+		};
+		6EA6B04A87175A8D152244FF /* Okey101 */ = {
+			isa = PBXGroup;
+			children = (
+				3CEFBEC6F4CF4EC75DA19447 /* Info.plist */,
+				60B5CEA2CB7DAB0030366A02 /* Okey101.entitlements */,
+				90EA74D468A17238EEBE8471 /* App */,
+				D7E1D57B77149CA2E0B57EDE /* Design */,
+				3394B276629A9CE571F05889 /* Models */,
+				F18E8ED817CE15AB8ABAD8AA /* Networking */,
+				DF5B02F4CF50007BAE117670 /* Resources */,
+				593E6F74D4EA9DBC6EBB3A4F /* Services */,
+				9B6E89994223ED9638755021 /* ViewModels */,
+				56AA32770788CE1EFFC228CB /* Views */,
+			);
+			path = Okey101;
+			sourceTree = "<group>";
+		};
+		80B0F1AAB876E010DD5E9B79 /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Extensions;
+			sourceTree = "<group>";
+		};
+		84FE854D9FC566944C92CCA3 = {
+			isa = PBXGroup;
+			children = (
+				6EA6B04A87175A8D152244FF /* Okey101 */,
+				D606651C1E5C0D9A78CEB019 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		90EA74D468A17238EEBE8471 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				5BF032880CDAFB7F55E78847 /* MainTabView.swift */,
+				C8C46321D89AA7CBEA4B36BF /* Okey101App.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		9B6E89994223ED9638755021 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		A1300BE072FB776D9D7798D5 /* NewGame */ = {
+			isa = PBXGroup;
+			children = (
+				50CA3E851F1F815E017E0D39 /* NewGameWizardView.swift */,
+			);
+			path = NewGame;
+			sourceTree = "<group>";
+		};
+		C8601A207E07147B549FBE14 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				6A41DA2F4B4396834BF3C1BD /* OkeyTileView.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		CA7DE922DB351BB6360FCB32 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				7C5176BD6B98277741BD8556 /* ViewModifiers.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		CCB07F47BF100913FCFBF498 /* Stats */ = {
+			isa = PBXGroup;
+			children = (
+				ADFFBEF10A98F731FA19E7B2 /* PlayerStatCardView.swift */,
+				EE78FDFD8E1ED9ED1A63372F /* StatsView.swift */,
+			);
+			path = Stats;
+			sourceTree = "<group>";
+		};
+		D606651C1E5C0D9A78CEB019 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				80EFAF02C39CF71F175E7227 /* Okey101.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		D7E1D57B77149CA2E0B57EDE /* Design */ = {
+			isa = PBXGroup;
+			children = (
+				94367942776E9AFBD21E6D94 /* DesignSystem.swift */,
+				751A928B72B3C2AD3BDA2F2B /* Theme.swift */,
+				C8601A207E07147B549FBE14 /* Components */,
+				80B0F1AAB876E010DD5E9B79 /* Extensions */,
+			);
+			path = Design;
+			sourceTree = "<group>";
+		};
+		DF5B02F4CF50007BAE117670 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				3DA82BE335BDCAA3A10D8269 /* Assets.xcassets */,
+				356317C06D4289D289707262 /* PrivacyInfo.xcprivacy */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		E6138D674ACE92614C1DAD87 /* Rules */ = {
+			isa = PBXGroup;
+			children = (
+				D59836B0FB0E4757B94A3805 /* RulesView.swift */,
+			);
+			path = Rules;
+			sourceTree = "<group>";
+		};
+		F18E8ED817CE15AB8ABAD8AA /* Networking */ = {
+			isa = PBXGroup;
+			children = (
+				64E6BA8AC276835B817673D8 /* APIClient.swift */,
+				EEEC802B32A0637ECC29ACE8 /* DebugMock.swift */,
+			);
+			path = Networking;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		049FF5CC86C5E34532E628C1 /* Okey101 */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8E279EABFE9AD84920C7F5F0 /* Build configuration list for PBXNativeTarget "Okey101" */;
+			buildPhases = (
+				6CE4643E270BB5B97098A74E /* Sources */,
+				60FFA29BC49B5A5A3988444E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Okey101;
+			packageProductDependencies = (
+			);
+			productName = Okey101;
+			productReference = 80EFAF02C39CF71F175E7227 /* Okey101.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		95CE4DC9D921F0D1DC70BF86 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					049FF5CC86C5E34532E628C1 = {
+						DevelopmentTeam = PDHF7UYVUA;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = EA8C5E2653D89935947691C7 /* Build configuration list for PBXProject "Okey101" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 84FE854D9FC566944C92CCA3;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = D606651C1E5C0D9A78CEB019 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				049FF5CC86C5E34532E628C1 /* Okey101 */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		60FFA29BC49B5A5A3988444E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F4D26E0D30B8D1F116ACD7CF /* Assets.xcassets in Resources */,
+				B3D02C3755AEA0656F3E659D /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		6CE4643E270BB5B97098A74E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2ED09E29B943DC814979ECC7 /* APIClient.swift in Sources */,
+				8AC41F43B5211D014645DEF4 /* AdminView.swift in Sources */,
+				DFD3A180415A3E651E895456 /* AuthService.swift in Sources */,
+				606F5FD321D6EC134C46B5BF /* CreateGroupView.swift in Sources */,
+				73C4F327A669E268C606EFB5 /* DebugMock.swift in Sources */,
+				40D95C02FCD50B261054BB5F /* DesignSystem.swift in Sources */,
+				A4AC514211426B4BA86034F7 /* GameDetailView.swift in Sources */,
+				055BBCACE2A0D70AAAA8FD36 /* GameLogicService.swift in Sources */,
+				23058B82E76B96E96A3CFF81 /* GameOverView.swift in Sources */,
+				E29A5B4AAE92FAB2BDC0883D /* GroupDetailView.swift in Sources */,
+				275E0B235B033DCDE115AC58 /* GroupListView.swift in Sources */,
+				2D6FC28DA427C959226BD559 /* HandEntryFormView.swift in Sources */,
+				A74F4FECD52C2D223B654289 /* HandsListView.swift in Sources */,
+				BF79844628452D878017F964 /* JoinGroupView.swift in Sources */,
+				B3029BF6CA806398B8F2831B /* LegalView.swift in Sources */,
+				8B7E21BBD9B7056ED91ED153 /* MainTabView.swift in Sources */,
+				7D61DF329AB47F43B58B5FFF /* Models.swift in Sources */,
+				2F36ECF182917EE2E42673EF /* ModerationService.swift in Sources */,
+				0D9FC127E46BBF060156EB50 /* ModerationViews.swift in Sources */,
+				79C9DA42464CFFFAFEC2C896 /* NewGameWizardView.swift in Sources */,
+				CB52D674FEE282F5449EA6BB /* Okey101App.swift in Sources */,
+				F58F228B7C5833F2C8C903BF /* OkeyTileView.swift in Sources */,
+				B558B0C786D58AC78FBACC8C /* OnboardingView.swift in Sources */,
+				AE6D5D6DB4E8B7904BAFB541 /* PlayerStatCardView.swift in Sources */,
+				E26CDBF1990BE1417AECB7A5 /* ProfileView.swift in Sources */,
+				E0839DA50263DA74474C9958 /* PushService.swift in Sources */,
+				4273AC8BCE777FC8291AB230 /* RulesView.swift in Sources */,
+				A4B15D430CCF82FDAC29B87F /* StatsView.swift in Sources */,
+				115871D2749C07CDB6F51947 /* SyncService.swift in Sources */,
+				DA21AA698DC16E5D3C3CA3C9 /* Theme.swift in Sources */,
+				43FB590DF980F4D5F5D91ABC /* ViewModifiers.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		7A0EDF95EE3DC12DE35BB2A3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 6;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Oyun bitince kazanan takımın fotoğrafını çekmek için kamera kullanılır.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsMultipleScenes = NO;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.2.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.okey101.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Release;
+		};
+		7B838C67924594505EF714DA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 6;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Oyun bitince kazanan takımın fotoğrafını çekmek için kamera kullanılır.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsMultipleScenes = NO;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.2.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.okey101.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Debug;
+		};
+		C141E131424339056D15E195 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Okey101/Okey101.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = PDHF7UYVUA;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Okey101/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.okey101.app;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		E911B3BD8686A02B759DAC2C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Okey101/Okey101.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = PDHF7UYVUA;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Okey101/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.okey101.app;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		8E279EABFE9AD84920C7F5F0 /* Build configuration list for PBXNativeTarget "Okey101" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C141E131424339056D15E195 /* Debug */,
+				E911B3BD8686A02B759DAC2C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		EA8C5E2653D89935947691C7 /* Build configuration list for PBXProject "Okey101" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7B838C67924594505EF714DA /* Debug */,
+				7A0EDF95EE3DC12DE35BB2A3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 95CE4DC9D921F0D1DC70BF86 /* Project object */;
+}
