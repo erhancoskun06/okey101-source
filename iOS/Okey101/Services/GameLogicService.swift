@@ -98,6 +98,15 @@ struct GameLogicService {
 
     // MARK: - Dealer Rotation
 
+    static func currentDealer(game: Game, handsCount: Int, seats: [Int]) -> Int {
+        if game.isTeamMode {
+            return nextDealerTeam(seatOrder: seats, handsCount: handsCount,
+                                  dealerStart: game.dealerStart, clockwise: game.isClockwise)
+        }
+        return nextDealerSolo(playersCount: game.playersCount, handsCount: handsCount,
+                              dealerStart: game.dealerStart, clockwise: game.isClockwise)
+    }
+
     /// Dealer player index for the (handsCount+1)-th hand in team mode.
     /// Rotation is counter-clockwise around the seated table — i.e. backwards through `seatOrder`.
     static func nextDealerTeam(seatOrder: [Int], handsCount: Int, dealerStart: Int, clockwise: Bool = false) -> Int {

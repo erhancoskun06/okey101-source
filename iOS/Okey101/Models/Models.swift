@@ -118,6 +118,7 @@ struct Game: Codable, Identifiable {
     var winner: String?
     var winnerPlayer: Int?
     var groupId: Int?
+    var seatOrderCSV: String?
     var startedTs: Int?   // epoch seconds the game was created (server-computed)
     var photoTs: Int?     // set when a winners' photo exists on the server (file mtime)
 
@@ -135,6 +136,7 @@ struct Game: Codable, Identifiable {
         case total1, total2, total3, total4
         case winnerPlayer = "winner_player"
         case groupId      = "group_id"
+        case seatOrderCSV = "seat_order"
         case startedTs    = "started_ts"
         case photoTs      = "photo_ts"
     }

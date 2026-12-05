@@ -14,8 +14,8 @@
     },
     {
       "path": "iOS/Okey101/App/Okey101App.swift",
-      "sha256": "947621f16d348900f8c3f4368270ace75ec62cbd8dcbf2ed965ebe30b3549390",
-      "bytes": 2166
+      "sha256": "8abd743449c0d312edbdafd7aa93415179d32eb3d3cf61a1d8e4480e70b149de",
+      "bytes": 3034
     },
     {
       "path": "iOS/Okey101/Design/Components/OkeyTileView.swift",
@@ -34,13 +34,13 @@
     },
     {
       "path": "iOS/Okey101/Info.plist",
-      "sha256": "db2639225fa265744610e67bf976cbbbe86949af6eb3ed3456ac74da86cf23af",
-      "bytes": 1043
+      "sha256": "a0f31c3cc8364375dd4b6f06d82348b6fd730a88aab29d46588ddf4355fa27f4",
+      "bytes": 1312
     },
     {
       "path": "iOS/Okey101/Models/Models.swift",
-      "sha256": "24c7219e69e41a18ca7d77e56d4c28711804f51c8fffb9afe31c81aa8e3daad9",
-      "bytes": 10662
+      "sha256": "a21ceb01c9bb984968bd7c391cd5a0130841dc0c4fbe4e1b0a7db1546dc122d9",
+      "bytes": 10733
     },
     {
       "path": "iOS/Okey101/Networking/APIClient.swift",
@@ -104,8 +104,8 @@
     },
     {
       "path": "iOS/Okey101/Services/GameLogicService.swift",
-      "sha256": "276ee4ded8903b7e35b12b0db32e6c73dddab7e209184e6f1deaa1d2f5d413f7",
-      "bytes": 9649
+      "sha256": "0a8172474cc79852587239d0251d1fac183777fe49ece7e147759093514f1371",
+      "bytes": 10124
     },
     {
       "path": "iOS/Okey101/Services/ModerationService.swift",
@@ -149,8 +149,8 @@
     },
     {
       "path": "iOS/Okey101/Views/Game/GameDetailView.swift",
-      "sha256": "d53d4f1f656d8dd7a8719caf57bc898b5dbe5daff71bb7c01a3a794b0ed31ea0",
-      "bytes": 30994
+      "sha256": "0f866814e40c1dde429a391ebfea12dca334c291cc9efda97cf9de2c0a7bf972",
+      "bytes": 32988
     },
     {
       "path": "iOS/Okey101/Views/Game/GameOverView.swift",
@@ -214,8 +214,8 @@
     },
     {
       "path": "iOS/Okey101.xcodeproj/project.pbxproj",
-      "sha256": "e7fea454243e8170289310267315af59180a5e0caf59577ca0e7fd13c12fd7bf",
-      "bytes": 29161
+      "sha256": "53e16c474fff671c4eb185cc5bd3d4b8b5a30d908f12462a28a866ad09d1d156",
+      "bytes": 35424
     },
     {
       "path": "iOS/Okey101.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
@@ -229,8 +229,8 @@
     },
     {
       "path": "iOS/project.yml",
-      "sha256": "e1d7a39f797434cba528f91b881a9b41c54e5875549011992138b03083fb718b",
-      "bytes": 1762
+      "sha256": "ac7b1a81201b9f85d65cb9aa7708412be4519607c663658492a39f26cf3ace5c",
+      "bytes": 2754
     },
     {
       "path": "docs/01-OYUN-KURALLARI.md",
@@ -334,10 +334,8 @@
     },
     {
       "path": "api_mobile.php",
-      "sha256": "86f9c2a74a9e3fdb3f59fe6d96b3d31e05c71acccbcb4d682d0f3658a8d3c635",
-      "bytes": 96357,
-      "original_sha256": "077c90b264c58b218cea12170de7f4eebc2a91913f0e5fed18773115a7ac3002",
-      "sanitized": "Inline SMTP password replaced by OKEY_SMTP_PASSWORD environment variable."
+      "sha256": "42f82df2582f9ff86c7dec71ef5a4fa2dbc9a9e3085f2232874d06640b5db720",
+      "bytes": 104502
     },
     {
       "path": "auth_admin.php",
@@ -418,6 +416,26 @@
       "path": "utils.php",
       "sha256": "32f49d7b6ea77c385184d7cff2692306a00aaec7708e9a8c244c8a728c459a02",
       "bytes": 1658
+    },
+    {
+      "path": "iOS/Okey101/Services/GameActivityService.swift",
+      "sha256": "c6da6d471778dcfd44bda6e434ec4950d970c5e2ad2a0b12ba1a2ea4d4e49b27",
+      "bytes": 5547
+    },
+    {
+      "path": "iOS/OkeyLiveActivity/GameLiveWidget.swift",
+      "sha256": "998bc9a52df43981e8a5eef140f7c12a22d3e8c71562722aa42a0ca544d6c187",
+      "bytes": 4506
+    },
+    {
+      "path": "iOS/OkeyLiveActivity/Info.plist",
+      "sha256": "9f10d4cce37a2524b2f227d331c6d0e7f36b094106dec8c49195ff3da4b29b0f",
+      "bytes": 873
+    },
+    {
+      "path": "iOS/Shared/GameActivityAttributes.swift",
+      "sha256": "1cc7ddec456cf8342ce4195edbd4f172524a71024f74d8d4f5e47035be1badfe",
+      "bytes": 487
     }
   ],
   "excluded": [

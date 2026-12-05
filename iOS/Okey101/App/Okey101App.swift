@@ -49,7 +49,23 @@ struct Okey101App: App {
             .onAppear {
                 auth.checkAuth()
                 if auth.isLoggedIn { PushService.shared.start() }
+                if #available(iOS 16.2, *), auth.isLoggedIn { GameActivityService.shared.restore() }
                 theme.applyToWindows()
+            }
+            .onChange(of: auth.isLoggedIn) { isLoggedIn in
+                guard #available(iOS 16.2, *) else { return }
+                if isLoggedIn {
+                    GameActivityService.shared.restore()
+                } else {
+                    Task { await GameActivityService.shared.stop() }
+                }
+            }
+            .onOpenURL { url in
+                let ids = url.pathComponents.dropFirst().compactMap { Int($0) }
+                guard auth.isLoggedIn, url.scheme == "okey101", url.host == "game",
+                      url.pathComponents.count == 3, ids.count == 2,
+                      ids[0] > 0, ids[1] > 0 else { return }
+                NotificationRouter.shared.game = GameLink(gameId: ids[1], groupId: ids[0])
             }
             .environmentObject(auth)
             .environmentObject(theme)

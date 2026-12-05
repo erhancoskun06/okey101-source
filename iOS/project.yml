@@ -17,6 +17,7 @@ settings:
     INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
     INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
     INFOPLIST_KEY_UIApplicationSupportsMultipleScenes: NO
+    DEVELOPMENT_TEAM: "PDHF7UYVUA"
     IPHONEOS_DEPLOYMENT_TARGET: "16.0"
 
 targets:
@@ -28,10 +29,17 @@ targets:
       - path: Okey101
         excludes:
           - "**/.DS_Store"
+      - path: Shared
+    dependencies:
+      - target: OkeyLiveActivity
     info:
       path: Okey101/Info.plist
       properties:
         ITSAppUsesNonExemptEncryption: false
+        NSSupportsLiveActivities: true
+        CFBundleURLTypes:
+          - CFBundleURLName: com.okey101.app.game
+            CFBundleURLSchemes: [okey101]
         UISupportedInterfaceOrientations~ipad:
           - UIInterfaceOrientationPortrait
           - UIInterfaceOrientationPortraitUpsideDown
@@ -50,5 +58,28 @@ targets:
         CODE_SIGN_ENTITLEMENTS: Okey101/Okey101.entitlements
         ENABLE_PREVIEWS: YES
         GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
     scheme:
       testTargets: []
+  OkeyLiveActivity:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "16.2"
+    sources:
+      - path: OkeyLiveActivity
+        excludes: [Info.plist]
+      - path: Shared
+    info:
+      path: OkeyLiveActivity/Info.plist
+      properties:
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.okey101.app.LiveActivity
+        CODE_SIGN_STYLE: Automatic
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SKIP_INSTALL: YES
+        APPLICATION_EXTENSION_API_ONLY: YES

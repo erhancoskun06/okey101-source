@@ -47,6 +47,10 @@ struct GameDetailView: View {
                             // Game info strip (el / dealer / diff)
                             GameInfoStrip(game: game, hands: vm.hands, seatOrder: vm.seatOrder)
 
+                            if #available(iOS 16.2, *), !game.isCompleted {
+                                GameActivityButton(game: game, groupID: groupId, hands: vm.hands, seats: vm.seatOrder)
+                            }
+
                             // Add hand / completed banner
                             if !game.isCompleted {
                                 TileAddHandButton { showHandForm = true }
@@ -160,6 +164,49 @@ struct GameDetailView: View {
         .task { await vm.loadGame() }
         .onAppear { vm.startPolling() }
         .onDisappear { vm.stopPolling() }
+    }
+}
+
+@available(iOS 16.2, *)
+private struct GameActivityButton: View {
+    let game: Game
+    let groupID: Int
+    let hands: [Hand]
+    let seats: [Int]
+
+    @ObservedObject private var activity = GameActivityService.shared
+    @State private var isWorking = false
+    @State private var showError = false
+
+    var body: some View {
+        Button {
+            isWorking = true
+            Task {
+                defer { isWorking = false }
+                if activity.gameID == game.id {
+                    await activity.stop(gameID: game.id)
+                } else {
+                    do {
+                        try await activity.start(game: game, groupID: groupID, hands: hands, seats: seats)
+                    } catch {
+                        showError = true
+                    }
+                }
+            }
+        } label: {
+            Label(activity.gameID == game.id ? "Canlı Takibi Durdur" : "Canlı Takibi Başlat",
+                  systemImage: "dot.radiowaves.left.and.right")
+                .font(.subheadline.weight(.semibold))
+                .padding(.vertical, 8)
+        }
+        .buttonStyle(.bordered)
+        .tint(.appPrimary)
+        .disabled(isWorking || !activity.isEnabled)
+        .alert("Canlı takip başlatılamadı", isPresented: $showError) {
+            Button("Tamam", role: .cancel) {}
+        } message: {
+            Text("Canlı Etkinlikler açıkken tekrar deneyin.")
+        }
     }
 }
 
@@ -460,9 +507,7 @@ struct GameInfoStrip: View {
     let seatOrder: [Int]
 
     private var nextDealerName: String {
-        let idx = game.mode == .team
-            ? GameLogicService.nextDealerTeam(seatOrder: seatOrder, handsCount: hands.count, dealerStart: game.dealerStart, clockwise: game.isClockwise)
-            : GameLogicService.nextDealerSolo(playersCount: game.playersCount, handsCount: hands.count, dealerStart: game.dealerStart, clockwise: game.isClockwise)
+        let idx = GameLogicService.currentDealer(game: game, handsCount: hands.count, seats: seatOrder)
         return game.playerName(at: idx)
     }
 
@@ -614,10 +659,13 @@ class GameDetailViewModel: ObservableObject {
     @Published var askForPhoto = false
 
     var seatOrder: [Int] {
-        if let saved = UserDefaults.standard.array(forKey: "seat_\(gameId)") as? [Int] {
-            return saved
-        }
-        return [1, 3, 2, 4]
+        let count = game?.activePlayerCount ?? 4
+        let fallback = [1, 3, 2, 4].filter { $0 <= count }
+        let saved = game?.seatOrderCSV?.split(separator: ",").compactMap { Int($0) }
+            ?? UserDefaults.standard.array(forKey: "seat_\(gameId)") as? [Int]
+            ?? fallback
+        let activeSeats = saved.filter { (1...count).contains($0) }
+        return activeSeats.sorted() == Array(1...count) ? activeSeats : fallback
     }
 
     private var pollingTimer: Timer?
@@ -642,6 +690,9 @@ class GameDetailViewModel: ObservableObject {
                 let previouslyCompleted = game?.isCompleted ?? false
                 game = g
                 hands = response.hands ?? []
+                if #available(iOS 16.2, *) {
+                    await GameActivityService.shared.refresh(game: g, hands: hands, seats: seatOrder)
+                }
                 if g.isCompleted && !previouslyCompleted {
                     let lastHand = hands.max(by: { $0.handNo < $1.handNo })
                     askForPhoto = hadGame && g.photoTs == nil
@@ -649,6 +700,10 @@ class GameDetailViewModel: ObservableObject {
                     withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) { showGameOver = true }
                 }
             }
+        } catch APIError.notFound {
+            if #available(iOS 16.2, *) { await GameActivityService.shared.stop(gameID: gameId) }
+        } catch APIError.forbidden {
+            if #available(iOS 16.2, *) { await GameActivityService.shared.stop(gameID: gameId) }
         } catch {}
     }
 
@@ -672,6 +727,7 @@ class GameDetailViewModel: ObservableObject {
                 method: "POST",
                 body: ["id": gameId]
             )
+            if #available(iOS 16.2, *) { await GameActivityService.shared.stop(gameID: gameId) }
             return true
         } catch {
             return false
@@ -698,9 +754,7 @@ struct GameSeatArrangementView: View {
     var handsCount: Int = 0
 
     private var currentDealer: Int {
-        game.mode == .team
-            ? GameLogicService.nextDealerTeam(seatOrder: seatOrder, handsCount: handsCount, dealerStart: game.dealerStart, clockwise: game.isClockwise)
-            : GameLogicService.nextDealerSolo(playersCount: game.playersCount, handsCount: handsCount, dealerStart: game.dealerStart, clockwise: game.isClockwise)
+        GameLogicService.currentDealer(game: game, handsCount: handsCount, seats: seatOrder)
     }
 
     private func playerName(_ idx: Int) -> String {

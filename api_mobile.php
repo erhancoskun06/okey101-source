@@ -106,6 +106,8 @@ switch ($route) {
     // ----- PUSH -----
     case 'push/register':      mob_push_register($body);     break;
     case 'push/unregister':    mob_push_unregister($body);   break;
+    case 'live-activity/register':   mob_live_register($body);   break;
+    case 'live-activity/unregister': mob_live_unregister($body); break;
 
     // ----- TEAMS -----
     case 'teams/list':         mob_teams_list();             break;
@@ -266,6 +268,10 @@ function mob_ensure_schema(PDO $pdo): void
         }
         if (!in_array('game_over_notified', mob_table_cols($pdo, 'games'), true)) {
             $pdo->exec("ALTER TABLE games ADD COLUMN game_over_notified TINYINT NOT NULL DEFAULT 0");
+            mob_table_cols($pdo, 'games', true);
+        }
+        if (!in_array('seat_order', mob_table_cols($pdo, 'games'), true)) {
+            $pdo->exec("ALTER TABLE games ADD COLUMN seat_order VARCHAR(15) DEFAULT NULL");
             mob_table_cols($pdo, 'games', true);
         }
     } catch (Throwable $e) {
@@ -435,12 +441,18 @@ function mob_apns_jwt(array $cfg): ?string
 /** Send one alert push. Returns [httpCode, reason]. */
 function mob_apns_send(array $cfg, string $token, string $env, string $title, string $body, array $custom = [], array $apsExtra = []): array
 {
+    return mob_apns_request($cfg, $token, $env, 'alert', 10, array_merge($custom, [
+        'aps' => array_merge(['alert' => ['title' => $title, 'body' => $body], 'sound' => 'default'], $apsExtra),
+    ]));
+}
+
+function mob_apns_request(array $cfg, string $token, string $env, string $type, int $priority, array $body): array
+{
     $jwt = mob_apns_jwt($cfg);
     if (!$jwt) return [0, 'jwt_failed'];
     $host = $env === 'sandbox' ? 'api.sandbox.push.apple.com' : 'api.push.apple.com';
-    $payload = json_encode(array_merge($custom, [
-        'aps' => array_merge(['alert' => ['title' => $title, 'body' => $body], 'sound' => 'default'], $apsExtra),
-    ]), JSON_UNESCAPED_UNICODE);
+    $topic = $cfg['bundle_id'] . ($type === 'liveactivity' ? '.push-type.liveactivity' : '');
+    $payload = json_encode($body, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
     $ch = curl_init("https://$host/3/device/$token");
     curl_setopt_array($ch, [
         CURLOPT_HTTP_VERSION   => CURL_HTTP_VERSION_2_0,
@@ -450,9 +462,9 @@ function mob_apns_send(array $cfg, string $token, string $env, string $title, st
         CURLOPT_TIMEOUT        => 10,
         CURLOPT_HTTPHEADER     => [
             "authorization: bearer $jwt",
-            'apns-topic: ' . $cfg['bundle_id'],
-            'apns-push-type: alert',
-            'apns-priority: 10',
+            "apns-topic: $topic",
+            "apns-push-type: $type",
+            "apns-priority: $priority",
             'content-type: application/json',
         ],
     ]);
@@ -463,6 +475,162 @@ function mob_apns_send(array $cfg, string $token, string $env, string $title, st
     $reason = '';
     if ($resp) { $j = json_decode($resp, true); $reason = (string)($j['reason'] ?? ''); }
     return [$code, $reason ?: $err];
+}
+
+function mob_live_ensure_schema(PDO $pdo): void
+{
+    $pdo->exec(
+        "CREATE TABLE IF NOT EXISTS live_game_activities (
+            activity_id VARCHAR(128) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
+            game_id INT NOT NULL,
+            user_id INT NOT NULL,
+            token VARCHAR(256) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+            env ENUM('sandbox', 'production') NOT NULL,
+            seats VARCHAR(15) NOT NULL,
+            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            INDEX live_game (game_id),
+            INDEX live_expiry (created_at)
+        ) ENGINE=InnoDB"
+    );
+}
+
+function mob_live_register(array $body): void
+{
+    $pdo = get_pdo();
+    $user = require_auth($pdo);
+    $userId = (int)$user['id'];
+    $activity = (string)($body['activity_id'] ?? '');
+    $token = (string)($body['token'] ?? '');
+    $env = (string)($body['env'] ?? '');
+    $gameId = (int)($body['game_id'] ?? 0);
+    if (!preg_match('/^[a-zA-Z0-9-]{1,128}$/D', $activity)
+        || !preg_match('/^(?:[a-f0-9]{2}){16,128}$/D', $token)
+        || !in_array($env, ['sandbox', 'production'], true)
+        || $gameId <= 0) {
+        mob_json(['error' => 'invalid_activity'], 400);
+    }
+
+    $query = $pdo->prepare("SELECT * FROM games WHERE id = ?");
+    $query->execute([$gameId]);
+    $game = $query->fetch();
+    if (!$game || !$game['group_id']) mob_json(['error' => 'not_found'], 404);
+    require_group_member($pdo, $userId, (int)$game['group_id']);
+
+    $count = $game['mode'] === 'team' ? 4 : max(2, min(4, (int)$game['players_count']));
+    $seats = !empty($game['seat_order'])
+        ? array_map('intval', explode(',', $game['seat_order']))
+        : ($body['seats'] ?? null);
+    if (!is_array($seats)) mob_json(['error' => 'invalid_seats'], 400);
+    $sorted = $seats;
+    sort($sorted);
+    if ($sorted !== range(1, $count)) mob_json(['error' => 'invalid_seats'], 400);
+
+    mob_live_ensure_schema($pdo);
+    $pdo->exec("DELETE FROM live_game_activities WHERE created_at < DATE_SUB(NOW(), INTERVAL 9 HOUR)");
+    $pdo->prepare(
+        "INSERT INTO live_game_activities (activity_id, game_id, user_id, token, env, seats)
+         VALUES (?, ?, ?, ?, ?, ?)
+         ON DUPLICATE KEY UPDATE
+            token = IF(user_id = VALUES(user_id) AND game_id = VALUES(game_id), VALUES(token), token),
+            env = IF(user_id = VALUES(user_id) AND game_id = VALUES(game_id), VALUES(env), env),
+            seats = IF(user_id = VALUES(user_id) AND game_id = VALUES(game_id), VALUES(seats), seats)"
+    )->execute([$activity, $gameId, $userId, $token, $env, implode(',', $seats)]);
+
+    mob_json_then(['ok' => true], function () use ($pdo, $gameId, $activity) {
+        mob_live_publish($pdo, $gameId, $activity);
+    });
+}
+
+function mob_live_unregister(array $body): void
+{
+    $pdo = get_pdo();
+    $user = require_auth($pdo);
+    mob_live_ensure_schema($pdo);
+    $pdo->prepare("DELETE FROM live_game_activities WHERE user_id = ? AND token = ?")
+        ->execute([(int)$user['id'], (string)($body['token'] ?? '')]);
+    mob_json(['ok' => true]);
+}
+
+function mob_live_state(array $game, int $hands, array $seats): array
+{
+    $team = $game['mode'] === 'team';
+    $count = count($seats);
+    $start = (int)$game['dealer_start'];
+    $step = ($game['dealer_dir'] ?? null) === 'cw' ? $hands : -$hands;
+    $index = $team ? (int)array_search($start, $seats, true) : $start - 1;
+    $next = (($index + $step) % $count + $count) % $count;
+    $players = [];
+    $scores = [];
+    for ($i = 1; $i <= $count; $i++) {
+        $players[] = (string)($game["p$i"] ?: "Oyuncu $i");
+        $scores[] = (int)$game["total$i"];
+    }
+    $completed = $game['status'] === 'completed';
+    return [
+        'players' => $players,
+        'seats' => $seats,
+        'dealer' => $completed ? 0 : ($team ? $seats[$next] : $next + 1),
+        'difference' => $team ? abs((int)$game['totalA'] - (int)$game['totalB']) : max($scores) - min($scores),
+        'remainingHands' => max(0, (int)$game['hand_limit'] - $hands),
+        'completed' => $completed,
+    ];
+}
+
+function mob_live_publish(PDO $pdo, int $gameId, ?string $activity = null): void
+{
+    $cfg = mob_apns_config();
+    if (!$cfg) return;
+    mob_live_ensure_schema($pdo);
+    $lock = "okey101_live_game_$gameId";
+    $lockQuery = $pdo->prepare("SELECT GET_LOCK(?, 10)");
+    $lockQuery->execute([$lock]);
+    if ((int)$lockQuery->fetchColumn() !== 1) return;
+
+    try {
+        $query = $pdo->prepare(
+            "SELECT g.*, (SELECT COUNT(*) FROM hands h WHERE h.game_id = g.id) AS hands_played
+             FROM games g WHERE g.id = ?"
+        );
+        $query->execute([$gameId]);
+        $game = $query->fetch();
+
+        $sql = "SELECT a.*, gm.user_id AS member FROM live_game_activities a
+                LEFT JOIN games g ON g.id = a.game_id
+                LEFT JOIN group_members gm ON gm.group_id = g.group_id AND gm.user_id = a.user_id
+                WHERE a.game_id = ? AND a.created_at >= DATE_SUB(NOW(), INTERVAL 9 HOUR)";
+        $args = [$gameId];
+        if ($activity !== null) {
+            $sql .= " AND a.activity_id = ?";
+            $args[] = $activity;
+        }
+        $subscriptions = $pdo->prepare($sql);
+        $subscriptions->execute($args);
+        $remove = $pdo->prepare("DELETE FROM live_game_activities WHERE activity_id = ? AND token = ?");
+
+        foreach ($subscriptions->fetchAll() as $row) {
+            $now = time();
+            $allowed = $game && $row['member'] !== null;
+            $state = $allowed
+                ? mob_live_state($game, (int)$game['hands_played'], array_map('intval', explode(',', $row['seats'])))
+                : ['players' => [], 'seats' => [], 'dealer' => 0, 'difference' => 0, 'remainingHands' => 0, 'completed' => true];
+            $end = $state['completed'];
+            $aps = ['timestamp' => $now, 'event' => $end ? 'end' : 'update', 'content-state' => $state];
+            if ($end) {
+                $aps['dismissal-date'] = $allowed ? $now + 600 : $now - 1;
+            } else {
+                $aps['stale-date'] = $now + 3600;
+            }
+
+            [$code, $reason] = mob_apns_request($cfg, $row['token'], $row['env'], 'liveactivity', 10, ['aps' => $aps]);
+            if (($end && $code === 200) || $code === 410 || in_array($reason, ['BadDeviceToken', 'DeviceTokenNotForTopic'], true)) {
+                $remove->execute([$row['activity_id'], $row['token']]);
+            } elseif ($code !== 200) {
+                error_log("[okey101] live activity push failed: HTTP $code $reason");
+            }
+        }
+    } finally {
+        $pdo->prepare("SELECT RELEASE_LOCK(?)")->execute([$lock]);
+    }
 }
 
 /**
@@ -1726,11 +1894,18 @@ function mob_games_get(): void
  * Auth + group member check.
  * Body: same as existing api.php games/create + group_id
  */
-function mob_set_dealer_dir(PDO $pdo, int $gameId, string $dir): void
+function mob_set_game_seating(PDO $pdo, int $gameId, string $dir, string $seatOrder, int $count): void
 {
     mob_ensure_schema($pdo);
     if (in_array('dealer_dir', mob_table_cols($pdo, 'games'), true)) {
         $pdo->prepare("UPDATE games SET dealer_dir = ? WHERE id = ?")->execute([$dir, $gameId]);
+    }
+    $seats = array_map('intval', explode(',', $seatOrder));
+    $seats = array_values(array_filter($seats, fn($seat) => $seat >= 1 && $seat <= $count));
+    $sorted = $seats;
+    sort($sorted);
+    if ($sorted === range(1, $count) && in_array('seat_order', mob_table_cols($pdo, 'games'), true)) {
+        $pdo->prepare("UPDATE games SET seat_order = ? WHERE id = ?")->execute([implode(',', $seats), $gameId]);
     }
 }
 
@@ -1800,7 +1975,7 @@ function mob_games_create(array $body): void
         $ins->execute([$teamA_id, $teamB_id, $teamA_name, $teamB_name, $p1, $p2, $p3, $p4, $handLimit, $dealerStart, $groupId]);
         $newId = (int)$pdo->lastInsertId();
 
-        mob_set_dealer_dir($pdo, $newId, $dealerDir);
+        mob_set_game_seating($pdo, $newId, $dealerDir, (string)($body['seat_order'] ?? ''), 4);
         write_action_log($pdo, $groupId, $userId, 'game_create', "game_id=$newId mode=team");
         mob_json(['ok' => true, 'id' => $newId]);
     }
@@ -1830,7 +2005,7 @@ function mob_games_create(array $body): void
         $ins->execute([$playersCount, $p1, $p2, $p3, ($playersCount === 4 ? $p4 : ''), $handLimit, $dealerStart, $groupId]);
         $newId = (int)$pdo->lastInsertId();
 
-        mob_set_dealer_dir($pdo, $newId, $dealerDir);
+        mob_set_game_seating($pdo, $newId, $dealerDir, (string)($body['seat_order'] ?? ''), $playersCount);
         write_action_log($pdo, $groupId, $userId, 'game_create', "game_id=$newId mode=solo");
         mob_json(['ok' => true, 'id' => $newId]);
     }
@@ -2013,15 +2188,16 @@ function mob_hands_create(array $body): void
 
     $hasFinisher = false;
     for ($i = 1; $i <= 4; $i++) if ((int)($body["finished_p{$i}"] ?? 0)) $hasFinisher = true;
-    // The game-over push is sent later (games/notify-complete) once the winners' photo was taken
-    if ($hasFinisher && $g['group_id']) {
-        // respond first, send pushes afterwards so saving the hand stays fast
-        mob_json_then(['ok' => true, 'id' => $handId], function () use ($pdo, $g, $handNo, $body, $userId) {
-            mob_notify_hand_finished($pdo, $g, $handNo, $body, $userId);
-        });
-    }
-
-    mob_json(['ok' => true, 'id' => $handId]);
+    // Keep the existing alert and Live Activity updates independent.
+    mob_json_then(['ok' => true, 'id' => $handId], function () use ($pdo, $g, $gameId, $handNo, $body, $userId, $hasFinisher) {
+        try {
+            if ($hasFinisher && $g['group_id']) {
+                mob_notify_hand_finished($pdo, $g, $handNo, $body, $userId);
+            }
+        } finally {
+            mob_live_publish($pdo, $gameId);
+        }
+    });
 }
 
 /**
@@ -2091,7 +2267,9 @@ function mob_hands_update(array $body): void
         write_action_log($pdo, (int)$g['group_id'], $userId, 'hand_update', "game_id=$gameId hand_id=$id hand_no=$handNo");
     }
 
-    mob_json(['ok' => true]);
+    mob_json_then(['ok' => true], function () use ($pdo, $gameId) {
+        mob_live_publish($pdo, $gameId);
+    });
 }
 
 /**
@@ -2130,7 +2308,9 @@ function mob_hands_delete(array $body): void
         write_action_log($pdo, (int)$g['group_id'], $userId, 'hand_delete', "game_id=$gameId hand_id=$id");
     }
 
-    mob_json(['ok' => true]);
+    mob_json_then(['ok' => true], function () use ($pdo, $gameId) {
+        mob_live_publish($pdo, $gameId);
+    });
 }
 
 /**
@@ -2168,7 +2348,9 @@ function mob_games_delete(array $body): void
         write_action_log($pdo, (int)$g['group_id'], $userId, 'game_delete', "game_id=$id");
     }
 
-    mob_json(['ok' => true]);
+    mob_json_then(['ok' => true], function () use ($pdo, $id) {
+        mob_live_publish($pdo, $id);
+    });
 }
 
 // ==================================================================

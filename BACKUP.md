@@ -8,6 +8,10 @@
 - Eksikler yerel güvenli yapılandırmalardan tamamlanmalı; anahtarları GitHub'a eklemeyin.
 - Gizlilik ve destek sayfalarının mevcut yayın adresleri korunur. Bu özel depo için Pages veya otomatik dağıtım kurulmamıştır.
 
+## 5 Aralık 2026 güncellemesi
+
+1.2.0 (6) üzerine iOS Canlı Etkinlik ve sunucudaki ActivityKit bildirim desteği eklendi. Bu kaynak güncellemesi App Store yayını veya sunucu dağıtımı değildir.
+
 ## Kurulum
 
 `iOS/Okey101.xcodeproj` dosyasını Xcode ile açın. PHP sunucusu için `config.example.php` dosyasını güvenli ortamda `config.php` olarak doldurun. Veritabanı dump veya kullanıcı verisi bu yedeğe dahil değildir.
